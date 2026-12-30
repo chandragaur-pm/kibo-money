@@ -1,0 +1,38 @@
+import Link from "next/link";
+
+export const metadata = { title: "FAQs" };
+
+const faqs: [string, string][] = [
+  ["Is Kibo Money a lender?", "No. Kibo Money is a lending service provider. We help you find lenders and share your details only with the ones you choose. The RBI-regulated lender makes the decision, sets the terms and disburses the loan."],
+  ["Does it cost anything?", "No. We never charge borrowers. Lenders pay us when a loan is disbursed. Any fees on the loan itself are charged by the lender and shown in its key fact statement before you sign."],
+  ["Will checking affect my credit score?", "No. Seeing your options on Kibo Money does not affect your score. A lender may check your credit report once you switch it on and it assesses your application; it will tell you before it does."],
+  ["I have no credit history. Can I still apply?", "Yes. Some of our lenders work with first-time borrowers and thin credit files. We can't promise approval, but we show you the lenders most likely to take a fair look."],
+  ["Who can see my details?", "Only Kibo Money and the lenders you switch on. Lenders you leave off never see you. You can see the full list anytime in Your Kibo log."],
+  ["Can I change my mind?", "Yes. Switch off any lender, or withdraw everything, in one tap from your link. Withdrawing stops further sharing."],
+  ["How are lenders ordered?", "By lowest starting rate, and nothing else. What a lender pays us never changes where it appears."],
+  ["Will I get spam calls?", "You should hear only from lenders you switched on. If anyone else contacts you claiming to be from Kibo Money, report it to our grievance officer."],
+  ["Kibo Money will never ask you for...", "Your OTP over a call, your PIN or passwords, or any payment into a personal account. Loans are disbursed by the lender straight to your bank account."],
+  ["I have a complaint. What do I do?", "Raise it with our grievance officer. Complaints about a loan itself can also go to the lender that offered it."],
+];
+
+export default function Faq() {
+  return (
+    <div className="wrap page narrow">
+      <section className="pagehead">
+        <p className="eyebrow">FAQs</p>
+        <h1>Questions, <b>answered.</b></h1>
+      </section>
+      <div className="faq">
+        {faqs.map(([qn, a]) => (
+          <details key={qn} className="card">
+            <summary>{qn}</summary>
+            <p className="muted">{a}</p>
+          </details>
+        ))}
+      </div>
+      <p className="muted" style={{ marginTop: 18 }}>
+        Still stuck? <Link href="/contact">Contact us</Link> or reach our <Link href="/grievance">grievance officer</Link>.
+      </p>
+    </div>
+  );
+}

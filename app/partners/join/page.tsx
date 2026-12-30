@@ -1,0 +1,28 @@
+import { q } from "@/lib/db";
+import PartnerSignup from "@/components/PartnerSignup";
+
+export const metadata = { title: "Join Kibo Partners" };
+export const dynamic = "force-dynamic";
+
+export default async function Join({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
+  const raw = ((await searchParams).ref || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  let referrer: string | undefined;
+  if (raw) {
+    try {
+      const r = await q<{ business_name: string }>("select business_name from partners where ref_code = $1 and status = 'approved'", [raw]);
+      referrer = r[0]?.business_name;
+    } catch { /* show the form anyway */ }
+  }
+  return (
+    <div className="side-partner">
+      <div className="wrap page narrow">
+        <section className="pagehead">
+          <p className="eyebrow">Kibo Partners</p>
+          <h1>Become a <b>founding partner.</b></h1>
+          <p className="lead">Five short sections, about five minutes. We verify every partner before going live.</p>
+        </section>
+        <PartnerSignup refCode={referrer ? raw : undefined} referrer={referrer} />
+      </div>
+    </div>
+  );
+}

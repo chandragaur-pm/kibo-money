@@ -1,0 +1,96 @@
+import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import Cta from "@/components/Cta";
+
+export const metadata: Metadata = {
+  title: { default: "Kibo Money — Every story deserves credit", template: "%s · Kibo Money" },
+  description:
+    "Kibo means hope. Find lenders who take a fair look at your story: see your EMI, compare offers and share your details only with the lenders you switch on.",
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1f4278" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <header className="top">
+          <div className="wrap">
+            <Link href="/" className="logo">Kibo<i>.</i><span className="logo-tld">money</span></Link>
+            <nav>
+              <Link href="/how-it-works">How it works</Link>
+              <Link href="/lenders">Lenders</Link>
+              <Link href="/tools/loan-cost">Loan cost</Link>
+              <Link href="/about">About</Link>
+              <Link href="/blog">Blog</Link>
+              <Link href="/partners">Kibo Partners</Link>
+              <Link href="/login">Sign in</Link>
+              {SITE.lendingLive ? (
+                <Link href="/apply" className="btn small navcta">Get a loan</Link>
+              ) : (
+                <Link href="/waitlist" className="btn small navcta">Join waitlist</Link>
+              )}
+            </nav>
+          </div>
+        </header>
+        <div className="note-strip" aria-hidden="true" />
+        {SITE.demo ? (
+          <div className="demo-bar">
+            <div className="wrap">
+              <b>Demo site.</b> Kibo Money is pre-launch: lenders shown here are fictional and no real loans are offered.{" "}
+              <Link href="/demo">Try the customer and partner journeys</Link>
+            </div>
+          </div>
+        ) : null}
+        <main>{children}</main>
+        <footer>
+          <div className="wrap">
+            <div className="footgrid">
+              <div>
+                <div className="logo">Kibo<i>.</i><span className="logo-tld">money</span></div>
+                <p>{SITE.tagline} Kibo means hope: we help people banks pass by find lenders who will take a fair look.</p>
+              </div>
+              <div>
+                <h4>Borrowers</h4>
+                {SITE.lendingLive ? <Link href="/apply">Check eligibility</Link> : <Link href="/waitlist">Join the waitlist</Link>}
+                <Link href="/how-it-works">How it works</Link>
+                <Link href="/lenders">Our lending partners</Link>
+                <Link href="/tools/loan-cost">Real loan cost calculator</Link>
+                <Link href="/faq">FAQs</Link>
+                <Link href="/blog">Blog</Link>
+              </div>
+              <div>
+                <h4>Company</h4>
+                <Link href="/about">About Kibo</Link>
+                <Link href="/partners">Kibo Partners</Link>
+                <Link href="/lend">Lend with Kibo</Link>
+                <Link href="/contact">Contact us</Link>
+              </div>
+              <div>
+                <h4>Legal</h4>
+                <Link href="/terms">Terms of use</Link>
+                <Link href="/privacy">Privacy &amp; consent</Link>
+                <Link href="/grievance">Grievance redressal</Link>
+              </div>
+            </div>
+            {SITE.demo ? (
+              <p className="legal">
+                {SITE.brand} is a pre-launch project and is not yet offering loans. This demo uses fictional lenders and
+                sample data. When live, loans will be offered, approved and disbursed solely by RBI-regulated lenders, with
+                Kibo Money acting as a lending service provider. We will never charge borrowers a fee or guarantee approval.
+              </p>
+            ) : (
+            <p className="legal">
+              {SITE.brand} is a loan marketplace operated by {SITE.legalName} (CIN {SITE.cin}), acting as a lending
+              service provider. Loans are offered, approved and disbursed solely by the RBI-regulated lenders listed on
+              our <Link href="/lenders">lending partners</Link> page; terms, pricing and approval are decided by them.
+              Offers shown are indicative. We never charge borrowers a fee and never guarantee approval.
+            </p>
+            )}
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

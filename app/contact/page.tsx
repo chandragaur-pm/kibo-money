@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export const metadata = { title: "Contact us" };
+
+export default function Contact() {
+  return (
+    <div className="wrap page">
+      <section className="pagehead">
+        <p className="eyebrow">Contact</p>
+        <h1>Talk to <b>a person.</b></h1>
+        <p className="lead">We reply to every message. Never share your OTP, PIN or passwords with anyone, including us.</p>
+      </section>
+      <div className="grid two">
+        <div className="card">
+          <h3>Borrowers</h3>
+          <p className="muted">Questions about your application or your Kibo log.</p>
+          <p>{SITE.supportEmail}<br />{SITE.supportPhone}<br /><span className="muted">{SITE.supportHours}</span></p>
+        </div>
+        <div className="card">
+          <h3>Partners</h3>
+          <p className="muted">DSAs, channel partners and lenders who want to work with us.</p>
+          <p>{SITE.partnersEmail}<br /><Link href="/partners">About Kibo Partners</Link></p>
+        </div>
+        <div className="card">
+          <h3>Complaints</h3>
+          <p className="muted">Unresolved issues go to our nodal grievance officer.</p>
+          <p><Link href="/grievance">Grievance redressal</Link></p>
+        </div>
+        <div className="card">
+          <h3>Registered office</h3>
+          <p className="muted">{SITE.legalName}<br />CIN {SITE.cin}<br />{SITE.address}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
