@@ -1,10 +1,8 @@
 import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
-import { POSTS } from "@/lib/posts";
+import { POSTS, readMins } from "@/lib/posts";
 
 export const metadata = { title: "Blog", description: "Notes from Kibo Money on credit access, safe borrowing and consent." };
-
-const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export default function Blog() {
   return (
@@ -20,7 +18,7 @@ export default function Blog() {
             <span className="eyebrow">{p.tag}</span>
             <h3>{p.title}</h3>
             <p className="muted">{p.summary}</p>
-            <span className="muted">{fmt(p.date)}</span>
+            <span className="muted">{readMins(p)} min read</span>
           </Link>
         ))}
       </div>
