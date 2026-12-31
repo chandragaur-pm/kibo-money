@@ -5,6 +5,38 @@ export type Post = { slug: string; title: string; date: string; summary: string;
 
 export const POSTS: Post[] = [
   {
+    slug: "your-first-loan-is-a-beginning",
+    title: "Your first loan is a beginning, not a one-off",
+    date: "2026-12-31",
+    tag: "Credit access",
+    summary: "Lenders increasingly see a first loan as the start of a relationship. How repaying one small loan well can unlock better rates and bigger limits later, and how to make it count.",
+    body: [
+      "Most people treat a loan as a single transaction: you need money, you borrow, you repay, done. Lenders increasingly see it differently. For them, your first loan is the start of a relationship, and how you handle it decides what they offer you next.",
+      { h: "Why the first loan is the hardest" },
+      "With no credit history, a lender has very little to go on. That's why first-time borrowers often get smaller amounts, higher rates or a flat no. It isn't a judgement on you. It's a lack of data.",
+      { h: "What changes after you repay well" },
+      {
+        ul: [
+          "You now have a credit history that any lender can see on your bureau report.",
+          "Your score starts to reflect how you actually behave, not just the absence of a record.",
+          "Lenders who have seen you repay on time are more willing to offer a second loan, often at a better rate or with a higher limit.",
+        ],
+      },
+      { h: "Bureau scores aren't the whole story" },
+      "More lenders now look beyond the score too: your bank statements, how steady your income is, how long you've been in your job or business, and, with your consent, other data that shows whether you can repay today. That's good news if your story doesn't fit a standard form.",
+      { h: "How to make your first loan count" },
+      {
+        ul: [
+          "Borrow only what you need, at an EMI that fits comfortably. A smaller loan repaid on time beats a bigger one you struggle with.",
+          "Set up auto-debit so you never miss a due date by accident.",
+          "Don't apply to many lenders at once. Each full application can trigger a credit check.",
+          "Check the real cost, including fees and GST, before you sign. Our real loan cost calculator shows it in a minute.",
+        ],
+      },
+      "Every story deserves credit, and the first chapter matters most.",
+    ],
+  },
+  {
     slug: "kibo-money-is-here",
     title: "Kibo Money is here: what's open today, and what's next",
     date: "2026-12-31",
