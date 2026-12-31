@@ -1,9 +1,82 @@
-// Blog posts for kibo.money. Each post is a list of blocks: a paragraph (string),
+// Blog posts for kibomoney.in. Each post is a list of blocks: a paragraph (string),
 // a heading ({ h }) or a bullet list ({ ul }). Social posts on LinkedIn and X link here.
 export type Block = string | { h: string } | { ul: string[] };
 export type Post = { slug: string; title: string; date: string; summary: string; tag: string; body: Block[] };
 
 export const POSTS: Post[] = [
+  {
+    slug: "kibo-money-is-here",
+    title: "Kibo Money is here: what's open today, and what's next",
+    date: "2026-12-31",
+    tag: "Our story",
+    summary: "We're opening the doors in stages. Here's what you can use on kibomoney.in today, what's coming, and the promises that won't change.",
+    body: [
+      "Today we're switching on kibomoney.in. Kibo means hope in Japanese, and that is the whole idea: credit for people whose story doesn't fit a standard form, such as first-time borrowers, thin credit files, gig and self-employed income.",
+      { h: "What's open today" },
+      {
+        ul: [
+          "The real loan cost calculator. Compare flat and reducing rates, fixed and floating, and see what \"no-cost\" EMI really costs once GST and fees are added.",
+          "Plain-English guides on credit, EMIs and staying safe from fake loan apps.",
+          "Kibo Partners onboarding for DSAs and channel partners. Register now and we verify your business ahead of launch.",
+          "The waitlist. Leave your email and we'll write once, the day loan applications open.",
+        ],
+      },
+      { h: "What's next" },
+      "Loan applications open when our first RBI-regulated lending partners go live. Every lender will be listed on our lending partners page with its registration details before we take a single application.",
+      { h: "What won't change" },
+      {
+        ul: [
+          "You never pay us a fee. Lenders pay us when a loan is disbursed.",
+          "Lenders are listed by lowest starting rate, never by what they pay us.",
+          "Only the lenders you switch on see your details.",
+          "We never promise approval. The lender makes every decision.",
+        ],
+      },
+      "If you've ever been told no because of a missing score rather than a missing ability to repay, this is for you. Every story deserves credit.",
+    ],
+  },
+  {
+    slug: "flat-rate-vs-reducing-rate",
+    title: "A 10% flat rate is really about 18%: flat vs reducing interest, explained",
+    date: "2026-12-31",
+    tag: "Loan basics",
+    summary: "Two loans can both say \"10%\" and cost very different amounts. How flat and reducing rates work, with real numbers, and the one question to ask every lender.",
+    body: [
+      "When a lender quotes you an interest rate, the number alone doesn't tell you what the loan costs. You also need to know how the interest is calculated.",
+      { h: "Flat rate: interest on the full amount, every month" },
+      "On a flat rate, interest is charged on the original loan amount for the whole tenure, even though you repay part of it every month. Take ₹1,00,000 at 10% flat for 3 years: the interest is ₹30,000, and the EMI is ₹1,30,000 ÷ 36 = about ₹3,611.",
+      { h: "Reducing rate: interest only on what you still owe" },
+      "On a reducing (or reducing-balance) rate, each month's interest is charged only on the amount still outstanding. The same ₹1,00,000 at 10% reducing for 3 years has an EMI of about ₹3,227 and total interest of about ₹16,160, roughly half.",
+      { h: "Converting one to the other" },
+      "That 10% flat loan, expressed as a reducing rate, is about 17.9% a year. Same headline number, very different cost. This is why a flat rate is often quoted on consumer durable, two-wheeler and some personal loans: it looks smaller.",
+      { h: "The one question to ask" },
+      "Ask: \"What is the annual percentage rate (APR), including all fees?\" Regulated lenders must show the APR in the key fact statement before you sign. If a lender can't or won't tell you, walk away.",
+      "Try your own numbers in our real loan cost calculator. It converts flat to reducing, adds fees and GST, and shows the APR.",
+    ],
+  },
+  {
+    slug: "is-no-cost-emi-really-free",
+    title: "Is \"no-cost EMI\" really free?",
+    date: "2026-12-31",
+    tag: "Loan basics",
+    summary: "The interest is usually given back as a discount, but GST on that interest and a processing fee are not. What a ₹30,000 phone on no-cost EMI actually costs.",
+    body: [
+      "\"No-cost EMI\" is everywhere at checkout. It usually isn't a zero-interest loan. The card issuer or lender still charges interest; the seller gives you an upfront discount equal to that interest, so the EMIs add up to the sticker price.",
+      { h: "What you still pay" },
+      {
+        ul: [
+          "GST at 18% on the interest component, because interest on card EMIs is a taxable financial service.",
+          "A processing fee, often ₹99 to ₹299, plus 18% GST on it.",
+          "Sometimes, the discount you lose: the same product may be cheaper with a full upfront payment.",
+        ],
+      },
+      { h: "A worked example" },
+      "A ₹30,000 phone on a 6-month no-cost EMI where the bank charges 15% interest: the interest is about ₹1,330, given back as a discount. But GST on that interest is about ₹240, and a ₹199 processing fee becomes about ₹235 with GST. You pay roughly ₹475 more than the sticker price.",
+      { h: "When it's still worth it" },
+      "If you'd otherwise dip into an emergency fund or pay with a high-interest credit card balance, a few hundred rupees may be a fair price for spreading the cost. Just make the choice with the real number in front of you.",
+      "Our real loan cost calculator has a no-cost EMI tab: enter the price, tenure, rate and fee, and it shows exactly what you pay.",
+    ],
+  },
   {
     slug: "why-we-named-it-kibo",
     title: "Why we named it Kibo",

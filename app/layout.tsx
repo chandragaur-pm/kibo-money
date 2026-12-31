@@ -4,11 +4,23 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import EmailCapture from "@/components/EmailCapture";
 import Cta from "@/components/Cta";
+import { Analytics } from "@vercel/analytics/next";
 
+const DESCRIPTION =
+  "Kibo means hope. Credit for first-time borrowers, thin credit files and irregular income: see the real cost of a loan, compare lenders and share your details only with the ones you choose.";
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.baseUrl),
   title: { default: "Kibo Money — Every story deserves credit", template: "%s · Kibo Money" },
-  description:
-    "Kibo means hope. Find lenders who take a fair look at your story: see your EMI, compare offers and share your details only with the lenders you switch on.",
+  description: DESCRIPTION,
+  applicationName: "Kibo Money",
+  openGraph: {
+    type: "website",
+    siteName: "Kibo Money",
+    locale: "en_IN",
+    title: "Kibo Money — Every story deserves credit",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: "Kibo Money — Every story deserves credit", description: DESCRIPTION },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1f4278" };
 
@@ -104,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             )}
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

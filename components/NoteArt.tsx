@@ -25,12 +25,16 @@ export default function NoteArt() {
       <rect x="14" y="14" width="412" height="172" rx="9" fill="none" stroke="#c9c2a2" strokeWidth="1.2" strokeDasharray="2 3" />
       {/* watermark window: our own mark, not a portrait */}
       <ellipse cx="96" cy="100" rx="54" ry="64" fill="#ece7cf" stroke="#cfc9ac" />
-      <path d="M74 128V74h14v24l25-24h18l-28 26 30 28h-18l-27-26v26z" fill="#b9b293" />
+      <g transform="translate(66,70) scale(0.3)" opacity=".75">
+        <rect x="0" y="0" width="46" height="200" rx="9" fill="#b9b293" />
+        <path d="M74 112 L150 191" stroke="#b9b293" strokeWidth="46" strokeLinecap="round" />
+        <path d="M44 124 C62 52 116 6 196 0 C194 70 146 116 56 132 Z" fill="#9fc79a" />
+      </g>
       {/* security-thread style strip */}
       <rect x="198" y="4" width="9" height="192" fill="url(#thread)" opacity=".85" />
       {/* the numeral */}
       <text x="222" y="118" fontSize="62" fontWeight="900" fill="url(#shift)" fontFamily="Inter, system-ui, sans-serif" letterSpacing="-2">₹500</text>
-      <text x="222" y="50" fontSize="9" fontWeight="800" fill="#555a63" fontFamily="Inter, system-ui, sans-serif" letterSpacing=".8">KIBO.MONEY · KIBO MEANS HOPE</text>
+      <text x="222" y="50" fontSize="9" fontWeight="800" fill="#555a63" fontFamily="Inter, system-ui, sans-serif" letterSpacing=".8">KIBO MONEY · KIBO MEANS HOPE</text>
       <rect x="224" y="136" width="46" height="8" rx="2" fill="#e08a1a" />
       <text x="224" y="170" fontSize="8.5" fill="#555a63" fontFamily="Inter, system-ui, sans-serif" letterSpacing="1.5">ILLUSTRATION · NOT CURRENCY</text>
     </svg>
