@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SITE, acceptingApplications } from "@/lib/site";
 import EmailCapture from "@/components/EmailCapture";
-import Cta from "@/components/Cta";
+import MainNav from "@/components/MainNav";
 import { Analytics } from "@vercel/analytics/next";
 
 const DESCRIPTION =
@@ -31,21 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="wrap">
             <Link href="/" className="logo-img" aria-label="Kibo Money home"><img src="/kibo-logo.svg" alt="Kibo Money" width={168} height={40} /></Link>
-            <nav>
-              <Link href="/how-it-works">How it works</Link>
-              {acceptingApplications && <Link href="/lenders">Lenders</Link>}
-              <Link href="/tools/loan-cost">Loan cost</Link>
-              <Link href="/tools/credit-score">Credit score</Link>
-              <Link href="/stay-safe">Stay safe</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/partners">Kibo Partners</Link>
-              <Link href="/login">Sign in</Link>
-              {SITE.lendingLive ? (
-                <Link href="/apply" className="btn small navcta">Get a loan</Link>
-              ) : (
-                <Link href="/waitlist" className="btn small navcta">Join waitlist</Link>
-              )}
-            </nav>
+            <MainNav live={SITE.lendingLive} showLenders={acceptingApplications} />
           </div>
         </header>
         <div className="note-strip" aria-hidden="true" />

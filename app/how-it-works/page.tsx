@@ -1,4 +1,5 @@
 import Cta from "@/components/Cta";
+import { acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "How it works" };
 
@@ -18,6 +19,7 @@ export default function HowItWorks() {
         <p className="eyebrow">How it works</p>
         <h1>Six steps. <b>You hold the switch.</b></h1>
         <p className="lead">No branch visits, no calls from lenders you never chose, and no filling the same form ten times. Kibo Money helps you find lenders; the lender you choose decides on your loan and sets its terms.</p>
+        {!acceptingApplications && <p><b>Opening soon.</b> Loan applications aren&apos;t open yet. This is how it will work when our first lending partner is live.</p>}
       </section>
 
       <ol className="steps">
@@ -44,7 +46,7 @@ export default function HowItWorks() {
           <p className="muted">Lenders usually ask for PAN, Aadhaar, about 6 months of business bank statements, and GST registration if you have it. Many want at least a year in business.</p>
         </div>
       </div>
-      <p className="muted">Each lender sets its own list, and you share documents with the lender you choose. We never ask for passwords or OTPs.</p>
+      <p className="muted">Each lender sets its own list, and you share documents with the lender you choose. You enter your one-time code only on this website. We never ask for it, or any password, by call or message.</p>
 
       <h2>How we choose what you see</h2>
       <p>Lenders are shown by lowest starting rate, never by what they pay us. <a href="/how-we-rank">Read our ranking rules</a>.</p>
@@ -63,7 +65,11 @@ export default function HowItWorks() {
       </p>
 
       <section className="ctaband card">
-        <div><h3>Ready to see your options?</h3><p className="muted">Checking does not affect your credit score.</p></div>
+        {acceptingApplications ? (
+          <div><h3>Ready to see your options?</h3><p className="muted">Checking does not affect your credit score.</p></div>
+        ) : (
+          <div><h3>Want to know when we open?</h3><p className="muted">Leave your email and we&apos;ll write the day applications start.</p></div>
+        )}
         <Cta />
       </section>
     </div>
