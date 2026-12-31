@@ -11,10 +11,11 @@ export default function Partners() {
       <div className="wrap page">
         <section className="pagehead">
           <p className="eyebrow">Kibo Partners · for DSAs and channel partners</p>
-          <h1>Your customers&apos; stories, <b>more lenders.</b></h1>
+          <h1>Your customers trust you. <b>Give them more lenders.</b></h1>
           <p className="lead">
-            Bring in walk-in and offline leads, send each customer a consent link, and track every case through to
-            disbursal and payout, all in one place.
+            Your customers come to you because you sit with them, sort their papers and follow up when a lender goes
+            quiet. Kibo Partners gives that work more lenders to reach, one place to track every file, and payouts you
+            can see.
           </p>
           <p>
             <Link className="btn" href="/partners/join">Become a partner</Link>{" "}
@@ -24,9 +25,17 @@ export default function Partners() {
 
         <LaunchStatus focus="partner" />
 
+        <h2>Sound familiar?</h2>
+        <div className="promises pains">
+          <div className="card"><p className="pain">&ldquo;Same file, five portals.&rdquo;</p><p className="muted">Enter a lead once. Your customer sees every lender on Kibo whose loan amounts and terms fit, and picks the ones to apply to.</p></div>
+          <div className="card"><p className="pain">&ldquo;Status? Let me check and call you back.&rdquo;</p><p className="muted">No more status calls, WhatsApp follow-ups or Excel trackers. Every case shows which lender has it and where it stands, through to disbursal.</p></div>
+          <div className="card"><p className="pain">&ldquo;Payout? Next month, maybe.&rdquo;</p><p className="muted">Your payout is worked out on disbursal, per lender, and shown against every case, so there&apos;s nothing to argue about later.</p></div>
+        </div>
+
+        <h2>What you get</h2>
         <div className="promises four">
           <div className="card"><h3><b>One</b> form, many lenders</h3><p className="muted">Enter a lead once. Your customer sees every lender they may qualify for.</p></div>
-          <div className="card"><h3><b>Consent</b> done right</h3><p className="muted">Customers verify by SMS and switch on lenders themselves. Every consent is recorded with its exact text and time.</p></div>
+          <div className="card"><h3><b>Consent</b> done right</h3><p className="muted">Lenders are getting stricter about sourced cases. Your customer verifies by SMS and switches on lenders themselves, and every consent is recorded with its exact text and time, which protects you if a customer ever disputes it.</p></div>
           <div className="card"><h3><b>Live</b> case tracking</h3><p className="muted">See which lender has each case, its status and when it disburses.</p></div>
           <div className="card"><h3><b>Clear</b> payouts</h3><p className="muted">Payout is calculated on disbursal, per lender, and shown against every case.</p></div>
         </div>

@@ -31,8 +31,9 @@ export default async function Home() {
               income or a first loan, we help you find lenders who will take a fair look.
             </p>
             <p>
-              Slide to see your EMI first. You pick each lender, only they see your details, and you can change your
-              mind anytime. Lenders make the final decision on every loan.
+              No more applying to ten apps and hoping one says yes. Slide to see your EMI first, then pick the lenders
+              you want. Only they see your details, and you can change your mind anytime. The lender makes the final
+              decision on every loan.
             </p>
             <p>
               <Cta />{" "}
@@ -44,6 +45,32 @@ export default async function Home() {
         </div>
       </section>
       <LaunchStatus />
+      <h2 className="section-title">Sound familiar?</h2>
+      <section className="promises pains">
+        <div className="card">
+          <p className="pain">&ldquo;No credit history, so no loan.&rdquo;</p>
+          <p className="muted">
+            A first job, a first loan, income that comes in on UPI instead of a payslip. To many lenders, a missing
+            score looks like risk. We are signing up lenders who also look at your bank statements and how money actually
+            moves through your account.
+          </p>
+        </div>
+        <div className="card">
+          <p className="pain">&ldquo;I applied everywhere. Everyone said no.&rdquo;</p>
+          <p className="muted">
+            Applying blindly to app after app can mean repeated credit checks and a string of rejections. Here you
+            see which lenders fit your amount and profile, and you share your details with only the ones you pick.
+          </p>
+        </div>
+        <div className="card">
+          <p className="pain">&ldquo;Same papers, again and again. Then silence.&rdquo;</p>
+          <p className="muted">
+            Fill in your details once. Every lender you switch on gets the same application, and your Kibo link shows
+            where each one stands, so you&apos;re not left waiting for a call back.
+          </p>
+        </div>
+      </section>
+      <h2 className="section-title">Our promises</h2>
       <section className="promises">
         <div className="card">
           <h3><b>You</b> hold the switch</h3>
@@ -83,8 +110,8 @@ export default async function Home() {
           <div>
             <h3 style={{ color: "var(--brand)" }}>Kibo Partners</h3>
             <p className="muted" style={{ margin: 0 }}>
-              For DSAs and channel partners: submit offline leads, send customers a consent link, and track every
-              case through to disbursal and payout.
+              For DSAs and channel partners: enter a file once instead of on five lender portals, send your customer a
+              consent link, and track every case to disbursal and payout without chasing anyone on WhatsApp.
             </p>
           </div>
           <Link className="btn ghost" href="/partners">Become a partner</Link>

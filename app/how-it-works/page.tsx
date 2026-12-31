@@ -17,7 +17,7 @@ export default function HowItWorks() {
       <section className="pagehead">
         <p className="eyebrow">How it works</p>
         <h1>Six steps. <b>You hold the switch.</b></h1>
-        <p className="lead">Kibo Money helps you find lenders. The lender you choose decides on your loan and sets its terms.</p>
+        <p className="lead">No branch visits, no calls from lenders you never chose, and no filling the same form ten times. Kibo Money helps you find lenders; the lender you choose decides on your loan and sets its terms.</p>
       </section>
 
       <ol className="steps">
