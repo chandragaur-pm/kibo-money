@@ -54,6 +54,7 @@ function CostTab() {
   const alt = useMemo(() => loanCost({ amount, rate, months, method: method === "flat" ? "reducing" : "flat", feePct, otherCharges: other }), [amount, rate, months, method, feePct, other]);
   const valid = amount > 0 && months > 0 && rate >= 0 && r.netReceived > 0;
   return (
+    <>
     <div className="lc-grid">
       <div className="card lc-inputs">
         <Num label="Loan amount" suffix="₹" value={amount} step={10000} onChange={setAmount} />
@@ -99,8 +100,9 @@ function CostTab() {
           <p className="lc-warn">Enter an amount, a tenure and a rate. Charges cannot be more than the loan.</p>
         )}
       </div>
-      {valid && <Schedule amount={amount} rate={rate} months={months} method={method} />}
     </div>
+    {valid && <Schedule amount={amount} rate={rate} months={months} method={method} />}
+    </>
   );
 }
 

@@ -224,7 +224,7 @@ footer .legal{border-top:1px solid var(--line);padding-top:14px}
 .promises.pains .pain{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px;line-height:1.3}
 
 /* Repayment schedule */
-.lc-sched{grid-column:1/-1;margin-top:16px}
+.lc-sched{margin-top:20px;position:relative;z-index:1}
 .lc-sched-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .lc-sched-head h3{margin:0}
 .lc-split{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
