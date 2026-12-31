@@ -15,12 +15,12 @@ export default function Contact() {
         <div className="card">
           <h3>Borrowers</h3>
           <p className="muted">Questions about your application or your Kibo log.</p>
-          <p>{SITE.supportEmail}{SITE.supportPhone ? <><br />{SITE.supportPhone}</> : null}<br /><span className="muted">{SITE.supportHours}</span></p>
+          <p><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>{SITE.supportPhone ? <><br />{SITE.supportPhone}</> : null}<br /><span className="muted">{SITE.supportHours}</span></p>
         </div>
         <div className="card">
           <h3>Partners</h3>
           <p className="muted">DSAs, channel partners and lenders who want to work with us.</p>
-          <p>{SITE.partnersEmail}<br /><Link href="/partners">About Kibo Partners</Link></p>
+          <p><a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a><br /><Link href="/partners">About Kibo Partners</Link></p>
         </div>
         <div className="card">
           <h3>Complaints</h3>

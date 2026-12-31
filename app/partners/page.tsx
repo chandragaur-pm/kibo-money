@@ -41,7 +41,7 @@ export default function Partners() {
         <div style={{ maxWidth: 560, margin: "28px 0" }}>
           <EmailCapture mode="partner" source="partners-page" />
         </div>
-        <p className="muted">Questions about partnering? Write to {SITE.partnersEmail}.</p>
+        <p className="muted">Questions about partnering? Write to <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.</p>
       </div>
     </div>
   );

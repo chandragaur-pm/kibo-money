@@ -1,4 +1,5 @@
 "use client";
+import { SITE } from "@/lib/site";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import LeadFields, { formToObject, postJson } from "@/components/LeadFields";
@@ -37,6 +38,9 @@ function ApplyForm() {
         {error && <div className="err">{error}</div>}
         <button className="btn" disabled={busy}>{busy ? "Please wait…" : "Verify mobile & see offers"}</button>
       </form>
+      <p className="fine" style={{ marginTop: 16 }}>
+        Questions about applying? Write to <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+      </p>
     </div>
   );
 }
