@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import { q } from "@/lib/db";
 import PartnerSignup from "@/components/PartnerSignup";
 
@@ -22,6 +23,9 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ r
           <p className="lead">Five short sections, about five minutes. We verify every partner before going live.</p>
         </section>
         <PartnerSignup refCode={referrer ? raw : undefined} referrer={referrer} />
+        <p className="fine" style={{ marginTop: 16 }}>
+          Questions about onboarding? Write to <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.
+        </p>
       </div>
     </div>
   );

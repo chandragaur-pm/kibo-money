@@ -8,7 +8,7 @@ export const SITE = {
   // Turn it on once at least one lending partner has signed. The /apply journey
   // itself keeps working either way (for testing and partner demos).
   lendingLive: false,
-  baseUrl: process.env.APP_URL || "https://kibo.money",
+  baseUrl: process.env.APP_URL || "https://kibomoney.in",
   // Public demo: shows a banner, demo logins and on-screen OTPs. Set DEMO_MODE=1.
   demo: process.env.DEMO_MODE === "1",
   partnerAgreementVersion: "2026-11-draft1",
@@ -18,13 +18,13 @@ export const SITE = {
   legalName: "[Legal entity name] Private Limited",
   cin: "[CIN]",
   address: "[Registered office address], Bengaluru, Karnataka [PIN]",
-  supportEmail: "kibo.money@zohomail.in",
-  partnersEmail: "kibo.money@zohomail.in",
+  supportEmail: "hello@kibomoney.in",
+  partnersEmail: "partners@kibomoney.in",
   supportPhone: "[+91 XXXXX XXXXX]",
   supportHours: "[Mon–Sat, 10am–6pm IST]",
   grievance: {
     name: "[Grievance officer name]",
-    email: "kibo.money@zohomail.in",
+    email: "hello@kibomoney.in",
     phone: "[+91 XXXXX XXXXX]",
     address: "[Address for written complaints]",
     responseDays: "[7 working days]",

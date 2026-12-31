@@ -34,7 +34,7 @@ export default function Partners() {
           <li className="card"><span className="num">3</span><div><h3>Track and earn</h3><p className="muted">Follow each case to disbursal. Your payout is calculated automatically.</p></div></li>
         </ol>
 
-        <p className="muted">Questions about partnering? Write to {SITE.partnersEmail}.</p>
+        <p className="muted">Questions about partnering? Write to <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.</p>
       </div>
     </div>
   );
