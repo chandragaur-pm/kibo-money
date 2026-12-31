@@ -1,6 +1,6 @@
 import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
-import { POSTS, readMins } from "@/lib/posts";
+import { POSTS } from "@/lib/posts";
 
 export const metadata = { title: "Blog", description: "Notes from Kibo Money on credit access, safe borrowing and consent." };
 
@@ -18,7 +18,7 @@ export default function Blog() {
             <span className="eyebrow">{p.tag}</span>
             <h3>{p.title}</h3>
             <p className="muted">{p.summary}</p>
-            <span className="muted">{readMins(p)} min read</span>
+            <span className="tool-cta">Read →</span>
           </Link>
         ))}
       </div>

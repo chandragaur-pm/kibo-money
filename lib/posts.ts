@@ -221,9 +221,3 @@ export const POSTS: Post[] = [
 ];
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
-
-/** Reading time in minutes at about 200 words a minute. */
-export const readMins = (p: Post) => {
-  const text = p.body.map((b) => (typeof b === "string" ? b : Object.values(b).flat().join(" "))).join(" ");
-  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
-};
