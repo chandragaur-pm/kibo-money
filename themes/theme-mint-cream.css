@@ -221,3 +221,14 @@ footer .legal{border-top:1px solid var(--line);padding-top:14px}
 /* Relatable "sound familiar" cards */
 .section-title{margin:34px 0 12px}
 .promises.pains .pain{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px;line-height:1.3}
+/* Repayment schedule */
+.lc-sched{grid-column:1/-1;margin-top:16px}
+.lc-sched-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lc-sched-head h3{margin:0}
+.lc-split{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
+.lc-split .p{background:#1f4278}.lc-split .i{background:#e08a1a}
+.lc-legend{font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.dot.p{background:#1f4278}.dot.i{background:#e08a1a}
+.lc-sched table td,.lc-sched table th{text-align:right}
+.lc-sched table td:first-child,.lc-sched table th:first-child{text-align:left}

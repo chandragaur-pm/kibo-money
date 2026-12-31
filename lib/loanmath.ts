@@ -181,3 +181,25 @@ export function emiOffer(i: EmiOfferInput): EmiOfferResult {
     extraCost: totalPaid - payFullCost,
   };
 }
+
+export type ScheduleRow = { year: number; opening: number; principal: number; interest: number; closing: number };
+
+/** Year-by-year repayment schedule for a reducing-balance or flat-rate loan. */
+export function yearlySchedule(principal: number, rate: number, months: number, method: Method): ScheduleRow[] {
+  const rows: ScheduleRow[] = [];
+  if (!(principal > 0) || !(months > 0)) return rows;
+  const r = rate / 1200;
+  const e = method === "flat" ? flatEmi(principal, rate, months) : emi(principal, rate, months);
+  let bal = principal;
+  for (let m = 1; m <= months; m++) {
+    const yi = Math.ceil(m / 12) - 1;
+    if (!rows[yi]) rows[yi] = { year: yi + 1, opening: bal, principal: 0, interest: 0, closing: bal };
+    const interest = method === "flat" ? (principal * r) : bal * r;
+    const princ = method === "flat" ? principal / months : Math.min(bal, e - interest);
+    bal = Math.max(0, bal - princ);
+    rows[yi].principal += princ;
+    rows[yi].interest += interest;
+    rows[yi].closing = bal;
+  }
+  return rows;
+}

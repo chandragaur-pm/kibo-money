@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import {
-  loanCost, rateScenario, emiOffer,
+  loanCost, rateScenario, emiOffer, yearlySchedule,
   type Method, type Scenario, type OnChange, type EmiOffer,
 } from "@/lib/loanmath";
 
@@ -99,6 +99,51 @@ function CostTab() {
           <p className="lc-warn">Enter an amount, a tenure and a rate. Charges cannot be more than the loan.</p>
         )}
       </div>
+      {valid && <Schedule amount={amount} rate={rate} months={months} method={method} />}
+    </div>
+  );
+}
+
+function Schedule({ amount, rate, months, method }: { amount: number; rate: number; months: number; method: Method }) {
+  const rows = useMemo(() => yearlySchedule(amount, rate, months, method), [amount, rate, months, method]);
+  const totI = rows.reduce((a, r) => a + r.interest, 0);
+  const pPct = (amount / (amount + totI)) * 100;
+  const csv = () => {
+    const lines = ["Year,Opening balance,Principal paid,Interest paid,Closing balance",
+      ...rows.map((r) => [r.year, r.opening, r.principal, r.interest, r.closing].map((v, i) => (i ? Math.round(v) : v)).join(","))];
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+    a.download = "kibo-repayment-schedule.csv";
+    a.click();
+  };
+  return (
+    <div className="card lc-sched">
+      <div className="lc-sched-head">
+        <h3>Where your money goes</h3>
+        <button className="btn small ghost" onClick={csv}>Download schedule (CSV)</button>
+      </div>
+      <div className="lc-split" aria-label={`Principal ${pPct.toFixed(0)} percent, interest ${(100 - pPct).toFixed(0)} percent`}>
+        <span className="p" style={{ width: `${pPct}%` }} />
+        <span className="i" style={{ width: `${100 - pPct}%` }} />
+      </div>
+      <p className="muted lc-legend">
+        <span className="dot p" /> Principal {inr(amount)} ({pPct.toFixed(0)}%) &nbsp; <span className="dot i" /> Interest {inr(totI)} ({(100 - pPct).toFixed(0)}%)
+      </p>
+      <div className="tablewrap">
+        <table>
+          <thead><tr><th>Year</th><th>Opening balance</th><th>Principal paid</th><th>Interest paid</th><th>Closing balance</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.year}><td>{r.year}</td><td>{inr(r.opening)}</td><td>{inr(r.principal)}</td><td>{inr(r.interest)}</td><td>{inr(r.closing)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted lc-legend">
+        {method === "flat"
+          ? "On a flat rate, interest stays the same every year because it's charged on the original amount, even as you repay."
+          : "On a reducing balance, early EMIs are mostly interest. As the balance falls, more of each EMI repays the loan itself, which is why prepaying early saves the most."}
+      </p>
     </div>
   );
 }

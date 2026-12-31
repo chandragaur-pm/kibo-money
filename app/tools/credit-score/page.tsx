@@ -1,0 +1,111 @@
+import Link from "next/link";
+import EmailCapture from "@/components/EmailCapture";
+
+export const metadata = {
+  title: "Credit score guide: what it is, what moves it, and how to check it free",
+  description:
+    "A plain-English guide to your credit score in India: the 300–900 range, what helps and hurts it, why no score isn't a bad score, and how to get your free report from each bureau.",
+};
+
+const bands: [string, string, string][] = [
+  ["750–900", "Strong", "Most lenders see you as low risk. You're more likely to get approved and to be offered better rates."],
+  ["700–749", "Good", "Approval is likely with many lenders, though the best rates may need a higher score."],
+  ["650–699", "Fair", "Some lenders will say yes, often with a higher rate or a smaller amount."],
+  ["550–649", "Weak", "Many lenders will hesitate. Fixing missed payments and high card use helps most."],
+  ["300–549", "Poor", "Approval is hard. Focus on clearing overdue amounts and paying every EMI on time."],
+];
+
+const factors: [string, string][] = [
+  ["Paying on time", "The biggest factor. Even one EMI or card payment that's 30+ days late can pull your score down for a long time."],
+  ["How much of your card limit you use", "Using a large share of your credit card limits looks risky. Keeping it well under a third of your limit is a good habit."],
+  ["How long you've had credit", "Older accounts help. Closing your oldest card can shorten your history."],
+  ["Mix of credit", "A mix of secured loans (home, gold, vehicle) and unsecured credit (cards, personal loans), handled well, helps a little."],
+  ["New applications", "Each full loan or card application can add a hard enquiry. Many in a short time suggest you're short of money."],
+];
+
+const myths: [string, string][] = [
+  ["Checking my own score lowers it.", "No. Checking your own score is a soft enquiry and doesn't affect it. Only lender checks for a new loan or card count as hard enquiries."],
+  ["No credit score means a bad score.", "No. It means there isn't enough history yet. Some lenders work with first-time borrowers by looking at bank statements and income instead."],
+  ["Paying off a loan fixes my score overnight.", "It helps, but it takes time to show. Lenders report to the bureaus on a cycle, and your track record builds over months."],
+  ["Closing all my cards will raise my score.", "Often the opposite. Closing cards can shorten your history and raise the share of limit you use on the rest."],
+];
+
+export default function CreditScore() {
+  return (
+    <div className="wrap page narrow">
+      <section className="pagehead">
+        <p className="eyebrow">Free guide</p>
+        <h1>Your credit score, <b>without the jargon.</b></h1>
+        <p className="lead">
+          What the number means, what moves it, and how to check it for free without hurting it. If you&apos;ve been told
+          &ldquo;no&rdquo; because of your score, or because you don&apos;t have one, start here.
+        </p>
+      </section>
+
+      <h2>What a credit score is</h2>
+      <p>
+        A credit score is a three-digit number, from 300 to 900, that sums up how you&apos;ve handled loans and credit cards.
+        It&apos;s worked out by credit bureaus (also called credit information companies) from what lenders report to them
+        every month. In India there are four: TransUnion CIBIL, Experian, Equifax and CRIF High Mark. Your score can be
+        slightly different at each one.
+      </p>
+
+      <h2>What the ranges usually mean</h2>
+      <div className="tablewrap">
+        <table>
+          <thead><tr><th>Score</th><th>Band</th><th>What it usually means</th></tr></thead>
+          <tbody>
+            {bands.map(([r, b, m]) => (<tr key={r}><td><b>{r}</b></td><td>{b}</td><td>{m}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted">Every lender sets its own cut-offs, so treat these as a rough guide, not a rule.</p>
+
+      <h2>What moves your score</h2>
+      <div className="faq">
+        {factors.map(([t, d]) => (<div key={t} className="card"><h3>{t}</h3><p className="muted">{d}</p></div>))}
+      </div>
+
+      <h2>No score yet? You&apos;re not alone</h2>
+      <p>
+        If you&apos;ve never had a loan or credit card, the bureau may show no score at all. That&apos;s not a black mark. It
+        just means lenders have less to go on. A small loan or a secured card, repaid on time, starts your history. Read{" "}
+        <Link href="/blog/your-first-loan-is-a-beginning">why your first loan is a beginning</Link>.
+      </p>
+
+      <h2>How to check your score for free</h2>
+      <ol>
+        <li>Go to any bureau&apos;s own website: TransUnion CIBIL, Experian, Equifax or CRIF High Mark.</li>
+        <li>Ask for your free credit report. RBI requires each bureau to give you one free full report, with your score, every year.</li>
+        <li>Verify with your PAN and the OTP sent to your mobile. Never share that OTP with anyone who calls you.</li>
+        <li>Check every account and payment listed. If something is wrong, raise a dispute with the bureau; it has to be looked into.</li>
+      </ol>
+      <p className="muted">
+        Kibo Money doesn&apos;t pull your credit report to show you this guide, and we never ask for your PAN to check a score.
+      </p>
+
+      <h2>Myths, busted</h2>
+      <div className="faq">
+        {myths.map(([m, a]) => (
+          <details key={m} className="card"><summary>{m}</summary><p className="muted">{a}</p></details>
+        ))}
+      </div>
+
+      <h2>For DSAs and partners</h2>
+      <p>
+        Pulling a customer&apos;s credit report needs their clear consent for that purpose, every time. Explain why you&apos;re
+        checking, use a proper consented route, and never collect PAN or OTPs over a call or WhatsApp. It protects your
+        customer and protects you. <Link href="/partners">See how Kibo Partners records consent</Link>.
+      </p>
+
+      <section className="ctaband card">
+        <div><h3>Know the real cost before you borrow</h3><p className="muted">See your EMI, total interest and APR in a minute.</p></div>
+        <Link className="btn" href="/tools/loan-cost">Open the calculator</Link>
+      </section>
+
+      <div className="news-band">
+        <EmailCapture mode="newsletter" source="credit-score" title="Get credit tips by email" />
+      </div>
+    </div>
+  );
+}

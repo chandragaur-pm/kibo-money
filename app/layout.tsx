@@ -77,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/how-it-works">How it works</Link>
                 <Link href="/lenders">Our lending partners</Link>
                 <Link href="/tools/loan-cost">Real loan cost calculator</Link>
+                <Link href="/tools/credit-score">Credit score guide</Link>
                 <Link href="/faq">FAQs</Link>
                 <Link href="/blog">Blog</Link>
               </div>
