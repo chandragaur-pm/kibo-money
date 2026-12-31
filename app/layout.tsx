@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="top">
           <div className="wrap">
-            <Link href="/" className="logo">Kibo<i>.</i><span className="logo-tld">money</span></Link>
+            <Link href="/" className="logo-img" aria-label="Kibo Money home"><img src="/kibo-logo.svg" alt="Kibo Money" width={168} height={40} /></Link>
             <nav>
               <Link href="/how-it-works">How it works</Link>
               <Link href="/lenders">Lenders</Link>
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <div className="footgrid">
               <div>
-                <div className="logo">Kibo<i>.</i><span className="logo-tld">money</span></div>
+                <div className="logo-img"><img src="/kibo-logo.svg" alt="Kibo Money" width={150} height={36} /></div>
                 <p>{SITE.tagline} Kibo means hope: we help people banks pass by find lenders who will take a fair look.</p>
               </div>
               <div>
