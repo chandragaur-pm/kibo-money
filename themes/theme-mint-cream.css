@@ -245,3 +245,11 @@ footer .legal{border-top:1px solid var(--line);padding-top:14px}
 .section-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 @media(max-width:980px){.tool-grid,.tool-grid.three{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.tool-grid,.tool-grid.three{grid-template-columns:1fr}}
+
+/* Lender onboarding form */
+.lender-form fieldset{border:0;padding:0;margin:14px 0}
+.lender-form legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.lf-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.lf-checks label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500}
+.lf-checks input{width:auto;margin:0}
+@media(max-width:600px){.lf-checks{grid-template-columns:1fr}}

@@ -1,8 +1,9 @@
-import { redirect } from "next/navigation";
+import LenderForm from "@/components/LenderForm";
 import { q } from "@/lib/db";
 import { acceptingApplications } from "@/lib/site";
 
-export const metadata = { title: "Our lending partners" };
+// Reachable by direct link before launch, but not in menus, the sitemap or search results.
+export const metadata = { title: "Our lending partners", ...(acceptingApplications ? {} : { robots: { index: false } }) };
 export const dynamic = "force-dynamic";
 
 type Lender = {
@@ -24,8 +25,6 @@ async function lenders(): Promise<Lender[]> {
 }
 
 export default async function Lenders() {
-  // Hidden until lenders are onboarded; comes back when SITE.lendingLive is switched on.
-  if (!acceptingApplications) redirect("/waitlist");
   const list = await lenders();
   return (
     <div className="wrap page">
@@ -33,8 +32,9 @@ export default async function Lenders() {
         <p className="eyebrow">Lending partners</p>
         <h1>Who <b>actually lends</b></h1>
         <p className="lead">
-          Kibo Money is a lending service provider. Every loan is offered, approved and disbursed by one of the
-          RBI-regulated lenders below, which sets its own terms and makes its own decision.
+          {list.length > 0
+            ? "Kibo Money is a lending service provider. Every loan is offered, approved and disbursed by one of the RBI-regulated lenders below, which sets its own terms and makes its own decision."
+            : "Kibo Money doesn't lend. When we open, every loan will be offered, approved and disbursed by an RBI-regulated lender named on this page."}
         </p>
       </section>
 
@@ -45,7 +45,7 @@ export default async function Lenders() {
           </thead>
           <tbody>
             {list.length === 0 && (
-              <tr><td colSpan={5} className="muted">We are signing our first RBI-regulated lending partners. Each will be listed here, with its registration details and grievance officer, before we open applications. <a href="/waitlist">Join the waitlist</a> to hear first.</td></tr>
+              <tr><td colSpan={5} className="muted">No lending partners yet. We are looking for our first RBI-regulated lenders, and each will be listed here before we open applications. <a href="/waitlist">Join the waitlist</a> to hear when we open.</td></tr>
             )}
             {list.map((l) => (
               <tr key={l.name}>
@@ -64,6 +64,18 @@ export default async function Lenders() {
         its key fact statement before you sign. Lenders are listed by lowest starting rate; payments to Kibo Money never
         affect the order.
       </p>
+      <section className="split" id="partner" style={{ alignItems: "start", marginTop: 44 }}>
+        <div>
+          <h2>Are you a bank or NBFC?</h2>
+          <p>Reach first-time, thin-file and self-employed borrowers, direct and through DSAs.</p>
+          <ul className="ticks">
+            <li>Customers choose you themselves, with consent recorded for you alone</li>
+            <li>You make every credit decision and disburse directly to the borrower</li>
+            <li>Start on our lender portal, with no integration needed</li>
+          </ul>
+        </div>
+        <LenderForm source="lenders-page" />
+      </section>
     </div>
   );
 }

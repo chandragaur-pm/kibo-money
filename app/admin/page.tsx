@@ -43,8 +43,8 @@ export default async function AdminHome() {
   const subscribers = await q<{ email: string; status: string; source: string | null; created_at: string }>(
     "select email, status, source, created_at from subscribers order by id desc limit 200"
   );
-  const waitlist = await q<{ kind: string; name: string; phone: string | null; email: string | null; city: string | null; organisation: string | null; org_type: string | null; created_at: string }>(
-    "select kind, name, phone, email, city, organisation, org_type, created_at from waitlist order by id desc limit 200"
+  const waitlist = await q<{ kind: string; name: string; phone: string | null; email: string | null; city: string | null; organisation: string | null; org_type: string | null; note: string | null; details: { designation: string; site: string; rbi_reg: string; states: string; integration: string; products: string[] } | null; created_at: string }>(
+    "select kind, name, phone, email, city, organisation, org_type, note, details, created_at from waitlist order by id desc limit 200"
   );
   const lenders = await q<{ id: number; name: string; min_amount: number; max_amount: number; rate_min: string; rate_max: string; payout_bps: number; cases: string }>(
     `select l.*, (select count(*) from cases where lender_id = l.id) cases from lenders l order by id`
@@ -119,7 +119,19 @@ export default async function AdminHome() {
                 <td>{w.kind}</td>
                 <td>{w.name || "—"}</td>
                 <td>{w.phone ? maskPhone(w.phone) : ""}{w.email ? ` ${w.email}` : ""}</td>
-                <td>{w.kind === "lender" ? `${w.organisation} (${w.org_type})` : w.city || ""}</td>
+                <td>
+                  {w.kind === "lender" ? `${w.organisation} (${w.org_type})` : w.city || ""}
+                  {w.kind === "lender" && (w.details || w.note) && (
+                    <details>
+                      <summary>Details</summary>
+                      {w.details && (<>
+                        Role: {w.details.designation}<br />Website: {w.details.site}<br />RBI reg: {w.details.rbi_reg || "not given"}<br />
+                        Products: {w.details.products.join(", ")}<br />Serves: {w.details.states || "not given"}<br />Cases by: {w.details.integration}<br />
+                      </>)}
+                      {w.note && <>Note: {w.note}</>}
+                    </details>
+                  )}
+                </td>
                 <td>{new Date(w.created_at).toLocaleDateString("en-IN")}</td>
               </tr>
             ))}

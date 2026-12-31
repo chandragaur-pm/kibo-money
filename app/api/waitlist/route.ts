@@ -21,6 +21,15 @@ const lender = z.object({
   org_type: z.enum(["bank", "nbfc", "sfb", "aggregator", "other"]),
   note: z.string().trim().max(500).optional(),
   source: z.string().trim().max(60).optional(),
+  website: z.string().max(200).optional(), // honeypot
+  details: z.object({
+    designation: z.string().trim().max(80),
+    site: z.string().trim().max(160),
+    rbi_reg: z.string().trim().max(60),
+    states: z.string().trim().max(200),
+    integration: z.string().trim().max(40),
+    products: z.array(z.string().trim().max(60)).max(10),
+  }).optional(),
 });
 const schema = z.discriminatedUnion("kind", [simple, lender]);
 
@@ -33,10 +42,10 @@ export async function POST(req: Request) {
   if ("website" in d && d.website) return ok({ joined: true }, 201); // bot filled the hidden field
   if (d.kind === "lender") {
     await q(
-      `insert into waitlist (kind, name, email, phone, organisation, org_type, note, source)
-       values ('lender',$1,$2,$3,$4,$5,$6,$7)
+      `insert into waitlist (kind, name, email, phone, organisation, org_type, note, source, details)
+       values ('lender',$1,$2,$3,$4,$5,$6,$7,$8)
        on conflict (email) where kind = 'lender' do nothing`,
-      [d.name, d.email, d.phone || null, d.organisation, d.org_type, d.note || null, d.source || null]
+      [d.name, d.email, d.phone || null, d.organisation, d.org_type, d.note || null, d.source || null, d.details ? JSON.stringify(d.details) : null]
     );
   } else {
     await q(

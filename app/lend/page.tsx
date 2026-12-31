@@ -1,4 +1,4 @@
-import WaitlistForm from "@/components/WaitlistForm";
+import LenderForm from "@/components/LenderForm";
 
 export const metadata = { title: "Lend with Kibo" };
 
@@ -21,7 +21,7 @@ export default function Lend() {
           </ul>
           <p className="muted">We work as your lending service provider under the RBI Digital Lending Directions.</p>
         </section>
-        <WaitlistForm kind="lender" source="lend-page" />
+        <LenderForm source="lend-page" />
       </div>
     </div>
   );
