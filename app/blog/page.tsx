@@ -1,3 +1,4 @@
+import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
 import { POSTS } from "@/lib/posts";
 
@@ -22,6 +23,9 @@ export default function Blog() {
             <span className="muted">{fmt(p.date)}</span>
           </Link>
         ))}
+      </div>
+      <div className="news-band">
+        <EmailCapture mode="newsletter" source="blog-index" title="Get new posts by email" />
       </div>
     </div>
   );

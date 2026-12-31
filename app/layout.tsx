@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import EmailCapture from "@/components/EmailCapture";
 import Cta from "@/components/Cta";
 
 export const metadata: Metadata = {
@@ -46,6 +47,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <footer>
           <div className="wrap">
+            <div className="foot-news">
+              <div>
+                <h4>The Kibo Money newsletter</h4>
+                <p>Plain-English guides on loans, credit scores and what borrowing really costs.</p>
+              </div>
+              <EmailCapture mode="newsletter" source="footer" variant="inline" title="Get it in your inbox" />
+            </div>
             <div className="footgrid">
               <div>
                 <div className="logo-img"><img src="/kibo-logo.svg" alt="Kibo Money" width={150} height={36} /></div>

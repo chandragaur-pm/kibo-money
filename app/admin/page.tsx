@@ -33,6 +33,16 @@ export default async function AdminHome() {
        from partners p left join partners r on r.id = p.referred_by
       order by (p.status = 'pending') desc, p.id desc`
   );
+  const [lists] = await q<{ wl_borrower: string; wl_partner: string; wl_lender: string; subs: string; unsubs: string }>(
+    `select (select count(*) from waitlist where kind='borrower') wl_borrower,
+            (select count(*) from waitlist where kind='partner') wl_partner,
+            (select count(*) from waitlist where kind='lender') wl_lender,
+            (select count(*) from subscribers where status='active') subs,
+            (select count(*) from subscribers where status='unsubscribed') unsubs`
+  );
+  const subscribers = await q<{ email: string; status: string; source: string | null; created_at: string }>(
+    "select email, status, source, created_at from subscribers order by id desc limit 200"
+  );
   const waitlist = await q<{ kind: string; name: string; phone: string | null; email: string | null; city: string | null; organisation: string | null; org_type: string | null; created_at: string }>(
     "select kind, name, phone, email, city, organisation, org_type, created_at from waitlist order by id desc limit 200"
   );
@@ -95,6 +105,10 @@ export default async function AdminHome() {
       </div>
 
       <h2>Waitlist</h2>
+      <p className="muted">
+        Borrowers {lists.wl_borrower} · DSA partners {lists.wl_partner} · Lenders {lists.wl_lender} ·{" "}
+        <a href="/api/admin/export?type=waitlist">Download CSV</a>
+      </p>
       <div className="tablewrap">
         <table>
           <thead><tr><th>Type</th><th>Name</th><th>Contact</th><th>City / organisation</th><th>Joined</th></tr></thead>
@@ -103,10 +117,27 @@ export default async function AdminHome() {
             {waitlist.map((w, i) => (
               <tr key={i}>
                 <td>{w.kind}</td>
-                <td>{w.name}</td>
+                <td>{w.name || "—"}</td>
                 <td>{w.phone ? maskPhone(w.phone) : ""}{w.email ? ` ${w.email}` : ""}</td>
-                <td>{w.kind === "lender" ? `${w.organisation} (${w.org_type})` : w.city}</td>
+                <td>{w.kind === "lender" ? `${w.organisation} (${w.org_type})` : w.city || ""}</td>
                 <td>{new Date(w.created_at).toLocaleDateString("en-IN")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Newsletter subscribers</h2>
+      <p className="muted">Active {lists.subs} · Unsubscribed {lists.unsubs} · <a href="/api/admin/export?type=subscribers">Download CSV</a></p>
+      <div className="tablewrap">
+        <table>
+          <thead><tr><th>Email</th><th>Status</th><th>Signed up from</th><th>Date</th></tr></thead>
+          <tbody>
+            {subscribers.length === 0 && <tr><td colSpan={4} className="muted">No subscribers yet.</td></tr>}
+            {subscribers.map((x) => (
+              <tr key={x.email}>
+                <td>{x.email}</td><td>{x.status}</td><td>{x.source || ""}</td>
+                <td>{new Date(x.created_at).toLocaleDateString("en-IN")}</td>
               </tr>
             ))}
           </tbody>

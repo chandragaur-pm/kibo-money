@@ -1,3 +1,4 @@
+import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
 import LoanCost from "@/components/LoanCost";
 import Cta from "@/components/Cta";
@@ -72,6 +73,9 @@ export default function LoanCostPage() {
           <p className="muted">Compare lenders by starting rate and choose who sees your details.</p>
         </div>
         <p><Cta /> <Link className="btn ghost" href="/how-it-works">How Kibo works</Link></p>
+      </div>
+      <div className="news-band">
+        <EmailCapture mode="newsletter" source="loan-cost" title="Get the next money guide" text="One plain-English email a fortnight on EMIs, interest rates and avoiding hidden loan costs." />
       </div>
     </div>
   );

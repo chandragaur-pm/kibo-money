@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import LaunchStatus from "@/components/LaunchStatus";
+import EmailCapture from "@/components/EmailCapture";
 
 export const metadata = { title: "Kibo Partners" };
 
@@ -20,6 +22,8 @@ export default function Partners() {
           </p>
         </section>
 
+        <LaunchStatus focus="partner" />
+
         <div className="promises four">
           <div className="card"><h3><b>One</b> form, many lenders</h3><p className="muted">Enter a lead once. Your customer sees every lender they may qualify for.</p></div>
           <div className="card"><h3><b>Consent</b> done right</h3><p className="muted">Customers verify by SMS and switch on lenders themselves. Every consent is recorded with its exact text and time.</p></div>
@@ -34,6 +38,9 @@ export default function Partners() {
           <li className="card"><span className="num">3</span><div><h3>Track and earn</h3><p className="muted">Follow each case to disbursal. Your payout is calculated automatically.</p></div></li>
         </ol>
 
+        <div style={{ maxWidth: 560, margin: "28px 0" }}>
+          <EmailCapture mode="partner" source="partners-page" />
+        </div>
         <p className="muted">Questions about partnering? Write to {SITE.partnersEmail}.</p>
       </div>
     </div>

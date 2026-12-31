@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LaunchStatus from "@/components/LaunchStatus";
 import Meter from "@/components/Meter";
 import NoteArt from "@/components/NoteArt";
 import Cta from "@/components/Cta";
@@ -42,6 +43,7 @@ export default async function Home() {
           <Meter rate={rate} live={SITE.lendingLive} />
         </div>
       </section>
+      <LaunchStatus />
       <section className="promises">
         <div className="card">
           <h3><b>You</b> hold the switch</h3>

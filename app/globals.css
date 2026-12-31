@@ -186,3 +186,35 @@ footer .legal{border-top:1px solid var(--line);padding-top:14px}
 .logo-img img{height:36px;width:auto;display:block}
 .footgrid .logo-img img{height:30px}
 @media(max-width:640px){.logo-img img{height:30px}}
+
+/* Email capture (waitlist + newsletter) */
+.email-capture h3{margin:0 0 6px}
+.email-capture .ec-row{display:flex;gap:8px;margin-top:10px}
+.email-capture .ec-row input{flex:1;min-width:0}
+.email-capture .ec-row .btn{white-space:nowrap}
+.email-capture .ec-check{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:10px;color:var(--ink);font-weight:500}
+.email-capture .ec-check input{width:auto}
+.email-capture .ec-fine{font-size:12px;color:var(--muted);margin:8px 0 0}
+.email-capture .ec-label{font-weight:700;margin:0;font-size:14px;color:var(--ink)}
+.email-capture.inline .ec-row{margin-top:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.foot-news{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
+.foot-news h4{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.foot-news p{margin:0}
+@media(max-width:760px){.foot-news{grid-template-columns:1fr}.email-capture .ec-row{flex-direction:column}}
+/* Launch status */
+.launch-status{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.ls-card h3{margin:10px 0 6px}
+.ls-card .btn{margin-top:6px}
+.ls-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ls-who{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ls-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.ls-badge.soon{background:#fbe9cf;color:#8a4a05}
+.ls-badge.progress{background:#dcefe4;color:#17734f}
+.ls-badge.open{background:#dcefe4;color:#17734f}
+.ls-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ls-badge.progress .ls-dot{animation:lsPulse 1.6s ease-in-out infinite}
+@keyframes lsPulse{50%{opacity:.3}}
+@media(max-width:760px){.launch-status{grid-template-columns:1fr}}
+.news-band{margin:40px 0}

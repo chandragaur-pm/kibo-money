@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmailCapture from "@/components/EmailCapture";
 import { notFound } from "next/navigation";
 import { POSTS, getPost } from "@/lib/posts";
 import { SITE } from "@/lib/site";
@@ -34,6 +35,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </div>
         {partnerPost ? <Link className="btn" href="/partners/join">Join Kibo Partners</Link> : <Cta />}
       </section>
+      <EmailCapture mode="newsletter" source={`blog:${post.slug}`} title="Enjoyed this? Get the next one" />
     </article>
   );
 }
