@@ -13,7 +13,7 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
       title: "Loan applications",
       text: live
         ? "Check your eligibility and choose the lenders who see your details."
-        : "We're signing our first RBI-regulated lending partners. Join the waitlist and we'll email you the day applications open.",
+        : "We'll email you the day applications open.",
       cta: live ? { href: "/apply", label: "Check eligibility" } : { href: "/waitlist", label: "Join the waitlist" },
     },
     {
@@ -24,7 +24,7 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
       title: "Kibo Partners",
       text: live
         ? "Add leads, send consent links and track every case to payout."
-        : "Register now and we'll verify your business ahead of launch. Lead submission opens with our first lending partner.",
+        : "Register now and get verified before launch.",
       cta: { href: "/partners/join", label: "Register as a partner" },
     },
   ].sort((a, b) => (a.key === focus ? -1 : b.key === focus ? 1 : 0));

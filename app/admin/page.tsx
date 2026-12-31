@@ -1,3 +1,4 @@
+import ComplaintStatus from "@/components/ComplaintStatus";
 import { q } from "@/lib/db";
 import { requirePage } from "@/lib/auth";
 import { maskPhone } from "@/lib/validation";
@@ -39,6 +40,9 @@ export default async function AdminHome() {
             (select count(*) from waitlist where kind='lender') wl_lender,
             (select count(*) from subscribers where status='active') subs,
             (select count(*) from subscribers where status='unsubscribed') unsubs`
+  );
+  const complaints = await q<{ id: number; ref: string; topic: string; name: string; email: string; phone: string | null; message: string; status: string; created_at: string }>(
+    "select id, ref, topic, name, email, phone, message, status, created_at from complaints order by (status = 'resolved'), id desc limit 200"
   );
   const subscribers = await q<{ email: string; status: string; source: string | null; created_at: string }>(
     "select email, status, source, created_at from subscribers order by id desc limit 200"
@@ -98,6 +102,26 @@ export default async function AdminHome() {
                 <td>{p.leads}</td>
                 <td><span className={`pill ${p.status === "approved" ? "green" : p.status === "pending" ? "amber" : "red"}`}>{p.status}</span></td>
                 <td><PartnerActions id={p.id} status={p.status} share={p.share_pct} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Complaints</h2>
+      <p className="muted">Open {complaints.filter((c) => c.status !== "resolved").length} · Reply by email within 7 working days, quoting the reference number.</p>
+      <div className="tablewrap">
+        <table>
+          <thead><tr><th>Reference</th><th>From</th><th>Complaint</th><th>Received</th><th>Status</th></tr></thead>
+          <tbody>
+            {complaints.length === 0 && <tr><td colSpan={5} className="muted">No complaints.</td></tr>}
+            {complaints.map((c) => (
+              <tr key={c.id}>
+                <td><b>{c.ref}</b></td>
+                <td>{c.name}<br /><a href={`mailto:${c.email}?subject=${encodeURIComponent(`Your complaint ${c.ref}`)}`}>{c.email}</a>{c.phone ? <><br />{c.phone}</> : null}</td>
+                <td><b>{c.topic}</b><br /><span style={{ whiteSpace: "pre-wrap" }}>{c.message}</span></td>
+                <td>{new Date(c.created_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</td>
+                <td><ComplaintStatus id={Number(c.id)} status={c.status} /></td>
               </tr>
             ))}
           </tbody>

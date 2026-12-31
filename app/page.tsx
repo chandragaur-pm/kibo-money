@@ -20,10 +20,10 @@ async function startingRate(): Promise<number> {
 }
 
 const TOOLS = [
-  { href: "/tools/loan-cost", tag: "Calculator", title: "Real loan cost", text: "Flat or reducing, fixed or floating, or “no-cost” EMI. See the EMI, the APR and a year-by-year schedule, fees and GST included.", cta: "Check the real cost" },
-  { href: "/tools/credit-score", tag: "Guide", title: "Your credit score", text: "What the number means, what moves it, and how to get your free report from each bureau. No PAN needed here.", cta: "Understand my score" },
-  { href: "/stay-safe", tag: "Safety", title: "Spot a fake loan offer", text: "The warning signs, what we will never ask you for, and where to report fraud.", cta: "Stay safe" },
-  { href: "/how-we-rank", tag: "Transparency", title: "How we rank lenders", text: "Our exact rules, in the open. What a lender pays us never changes where it appears.", cta: "Read the rules" },
+  { href: "/tools/loan-cost", tag: "Calculator", title: "Real loan cost", text: "See the true EMI and APR, with fees and GST included.", cta: "Check the real cost" },
+  { href: "/tools/credit-score", tag: "Guide", title: "Your credit score", text: "What moves it, and how to check it free.", cta: "Understand my score" },
+  { href: "/stay-safe", tag: "Safety", title: "Spot a fake loan offer", text: "Warning signs, and where to report fraud.", cta: "Stay safe" },
+  { href: "/how-we-rank", tag: "Transparency", title: "How we rank lenders", text: "By lowest starting rate, never by what they pay us.", cta: "Read the rules" },
 ];
 
 export default async function Home() {
@@ -35,13 +35,11 @@ export default async function Home() {
           <div>
             <h1>Every story deserves <b>credit.</b></h1>
             <p className="story">
-              <i>Kibo</i> means hope in Japanese. If banks have passed you by, with a thin credit history, irregular
-              income or a first loan, we help you find lenders who will take a fair look.
+              <i>Kibo</i> means hope in Japanese. First loan, thin credit history or irregular income? We&apos;ll help you
+              find lenders who take a fair look.
             </p>
             <p>
-              No more applying to ten apps and hoping one says yes. Slide to see your EMI first, then pick the lenders
-              you want. Only they see your details, and you can change your mind anytime. The lender makes the final
-              decision on every loan.
+              See your EMI first. Then choose which lenders see your details. The lender makes the final decision.
             </p>
             <p>
               <Cta />{" "}
@@ -70,23 +68,19 @@ export default async function Home() {
         <div className="card">
           <p className="pain">&ldquo;No credit history, so no loan.&rdquo;</p>
           <p className="muted">
-            A first job, a first loan, income that comes in on UPI instead of a payslip. To many lenders, a missing
-            score looks like risk. We are signing up lenders who also look at your bank statements and how money actually
-            moves through your account.
+            A missing score isn&apos;t a bad score. We&apos;re looking for lenders who also read your bank statements.
           </p>
         </div>
         <div className="card">
           <p className="pain">&ldquo;I applied everywhere. Everyone said no.&rdquo;</p>
           <p className="muted">
-            Applying blindly to app after app can mean repeated credit checks and a string of rejections. Here you
-            see which lenders fit your amount and profile, and you share your details with only the ones you pick.
+            See which lenders fit you first, then apply only to the ones you pick.
           </p>
         </div>
         <div className="card">
           <p className="pain">&ldquo;Same papers, again and again. Then silence.&rdquo;</p>
           <p className="muted">
-            Fill in your details once. Every lender you switch on gets the same application, and your Kibo link shows
-            where each one stands, so you&apos;re not left waiting for a call back.
+            Fill in one form, then track every lender from one link.
           </p>
         </div>
       </section>
@@ -95,21 +89,19 @@ export default async function Home() {
         <div className="card">
           <h3><b>You</b> hold the switch</h3>
           <p className="muted">
-            Every lender gets its own on/off switch. Nothing is shared until you turn it on, and you can turn it off
-            later from your Kibo log.
+            Nothing is shared with a lender until you turn it on. Turn it off anytime.
           </p>
         </div>
         <div className="card">
           <h3><b>Fair</b> order, always</h3>
           <p className="muted">
-            Lenders are listed by lowest starting rate. What a lender pays us never changes where it appears.
+            Lowest starting rate first. No paid placement.
           </p>
         </div>
         <div className="card">
           <h3>Free for you</h3>
           <p className="muted">
-            Lenders pay us when a loan is disbursed. You are never charged, and there are no calls from lenders you
-            did not pick.
+            Lenders pay us when a loan is disbursed. You never do.
           </p>
         </div>
       </section>
@@ -122,7 +114,6 @@ export default async function Home() {
           <Link href={`/blog/${p.slug}`} className="card tool-card" key={p.slug}>
             <span className="tool-tag">{p.tag}</span>
             <h3>{p.title}</h3>
-            <p className="muted">{p.summary}</p>
             <span className="tool-cta">Read →</span>
           </Link>
         ))}
@@ -132,8 +123,7 @@ export default async function Home() {
           <div>
             <h3 style={{ color: "var(--brand)" }}>Kibo Partners</h3>
             <p className="muted" style={{ margin: 0 }}>
-              For DSAs and channel partners: enter a file once instead of on five lender portals, send your customer a
-              consent link, and track every case to disbursal and payout without chasing anyone on WhatsApp.
+              For DSAs and agents: one form for many lenders, and every case tracked to payout.
             </p>
           </div>
           <Link className="btn ghost" href="/partners">Become a partner</Link>

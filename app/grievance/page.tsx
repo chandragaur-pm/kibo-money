@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE, acceptingApplications } from "@/lib/site";
+import GrievanceForm from "@/components/GrievanceForm";
 
 export const metadata = { title: "Grievance redressal" };
 
@@ -8,34 +9,24 @@ export default function Grievance() {
   return (
     <div className="wrap page narrow">
       <section className="pagehead">
-        <p className="eyebrow">Legal</p>
-        <h1>Grievance redressal</h1>
-        <p className="lead">If something went wrong, tell us. We aim to resolve complaints within {g.responseDays}.</p>
+        <p className="eyebrow">Grievance redressal</p>
+        <h1>Something wrong? <b>Tell us.</b></h1>
+        <p className="lead">You get a reference number straight away and a reply within {g.responseDays}.</p>
       </section>
-      <div className="card">
-        <h3>Nodal grievance officer</h3>
-        <p>
-          {g.name ? <><b>{g.name}</b><br /></> : null}
-          Email: <a href={`mailto:${g.email}`}>{g.email}</a>
-          {g.phone ? <><br />Phone: {g.phone}</> : null}
-          {g.address ? <><br />Write to: {g.address}</> : null}
-        </p>
-      </div>
-      <h3>How to raise a complaint</h3>
-      <ol>
-        <li>Email the grievance officer with your registered mobile number and a short description.</li>
-        <li>You get an acknowledgement with a reference number.</li>
-        <li>We investigate and reply within {g.responseDays}.</li>
-      </ol>
-      <h3>Complaints about a loan</h3>
+      <GrievanceForm days={g.responseDays} />
+      <h3>Prefer to write?</h3>
       <p>
-        Issues with a loan itself (approval, pricing, repayment or recovery) should also be raised with the lender that
-        offered it.{acceptingApplications && <> Each lender&apos;s details are on our <Link href="/lenders">lending partners</Link> page.</>}
+        {g.name ? <><b>{g.name}</b>, grievance officer<br /></> : null}
+        Email <a href={`mailto:${g.email}`}>{g.email}</a>
+        {g.phone ? <><br />Phone <a href={`tel:${g.phone.replace(/\s/g, "")}`}>{g.phone}</a></> : null}
+        {g.address ? <><br />{g.address}</> : null}
       </p>
-      <h3>If you are not satisfied</h3>
+      <h3>Is it about a loan itself?</h3>
       <p>
-        If your complaint against a regulated lender is not resolved within 30 days, you may approach the Reserve Bank of
-        India under its Integrated Ombudsman Scheme at cms.rbi.org.in.
+        Tell the lender too: it decides approval, pricing and repayment.
+        {acceptingApplications && <> Lender contacts are on our <Link href="/lenders">lending partners</Link> page.</>}{" "}
+        If a regulated lender hasn&apos;t resolved it in 30 days, you can go to the{" "}
+        <a href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">RBI Ombudsman</a>.
       </p>
     </div>
   );
