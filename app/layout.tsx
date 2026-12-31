@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, acceptingApplications } from "@/lib/site";
 import EmailCapture from "@/components/EmailCapture";
 import Cta from "@/components/Cta";
 import { Analytics } from "@vercel/analytics/next";
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="logo-img" aria-label="Kibo Money home"><img src="/kibo-logo.svg" alt="Kibo Money" width={168} height={40} /></Link>
             <nav>
               <Link href="/how-it-works">How it works</Link>
-              <Link href="/lenders">Lenders</Link>
+              {acceptingApplications && <Link href="/lenders">Lenders</Link>}
               <Link href="/tools/loan-cost">Loan cost</Link>
               <Link href="/tools/credit-score">Credit score</Link>
               <Link href="/stay-safe">Stay safe</Link>
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h4>Borrowers</h4>
                 {SITE.lendingLive ? <Link href="/apply">Check eligibility</Link> : <Link href="/waitlist">Join the waitlist</Link>}
                 <Link href="/how-it-works">How it works</Link>
-                <Link href="/lenders">Our lending partners</Link>
+                {acceptingApplications && <Link href="/lenders">Our lending partners</Link>}
                 <Link href="/tools/loan-cost">Real loan cost calculator</Link>
                 <Link href="/tools/credit-score">Credit score guide</Link>
                 <Link href="/faq">FAQs</Link>

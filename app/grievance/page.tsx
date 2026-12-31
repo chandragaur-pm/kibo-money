@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "Grievance redressal" };
 
@@ -30,7 +30,7 @@ export default function Grievance() {
       <h3>Complaints about a loan</h3>
       <p>
         Issues with a loan itself (approval, pricing, repayment or recovery) should also be raised with the lender that
-        offered it. Each lender&apos;s details are on our <Link href="/lenders">lending partners</Link> page.
+        offered it.{acceptingApplications && <> Each lender&apos;s details are on our <Link href="/lenders">lending partners</Link> page.</>}
       </p>
       <h3>If you are not satisfied</h3>
       <p>

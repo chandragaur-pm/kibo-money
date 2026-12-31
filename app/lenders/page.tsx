@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { q } from "@/lib/db";
+import { acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "Our lending partners" };
 export const dynamic = "force-dynamic";
@@ -22,6 +24,8 @@ async function lenders(): Promise<Lender[]> {
 }
 
 export default async function Lenders() {
+  // Hidden until lenders are onboarded; comes back when SITE.lendingLive is switched on.
+  if (!acceptingApplications) redirect("/waitlist");
   const list = await lenders();
   return (
     <div className="wrap page">

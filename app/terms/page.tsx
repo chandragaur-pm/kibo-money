@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "Terms of use" };
 
@@ -12,7 +12,7 @@ export default function Terms() {
       </section>
       <p className="muted">Last updated 31 December 2026.</p>
       <h3>1. Who we are</h3>
-      <p>{SITE.brand} ({SITE.domain}){SITE.legalName ? ` is operated by ${SITE.legalName}${SITE.cin ? `, CIN ${SITE.cin}` : ""}, ${SITE.address}.` : ` is based in ${SITE.address}.`} We act as a lending service provider for the regulated lenders listed on our <Link href="/lenders">lending partners</Link> page.</p>
+      <p>{SITE.brand} ({SITE.domain}){SITE.legalName ? ` is operated by ${SITE.legalName}${SITE.cin ? `, CIN ${SITE.cin}` : ""}, ${SITE.address}.` : ` is based in ${SITE.address}.`} {acceptingApplications ? <>We act as a lending service provider for the regulated lenders listed on our <Link href="/lenders">lending partners</Link> page.</> : <>We are not yet taking loan applications. When we do, we will act as a lending service provider for RBI-regulated lenders, and we will name each one on this website first.</>}</p>
       <h3>2. What we do and don&apos;t do</h3>
       <p>We show you lenders you may qualify for and, with your consent, share your details with the lenders you choose. We do not lend, make credit decisions, set interest rates or collect repayments. Each lender decides on your application under its own policies.</p>
       <h3>3. Indicative information</h3>

@@ -50,7 +50,7 @@ export default function StaySafe() {
       <ul>
         <li>You can check whether a company is regulated on RBI&apos;s Sachet portal (sachet.rbi.org.in).</li>
         <li>Regulated lenders must give you a key fact statement with the APR before you sign. No KFS, no loan.</li>
-        <li>Lenders on Kibo Money will be listed on our <Link href="/lenders">lending partners</Link> page before we take any applications.</li>
+        <li>Before we take any applications, we will publish the name and RBI registration details of every lender on Kibo Money.</li>
       </ul>
 
       <h2>If something feels wrong</h2>
