@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Contact us" };
+export const metadata = { title: "Contact us", description: "Get in touch with Kibo Money." };
 
 export default function Contact() {
   return (

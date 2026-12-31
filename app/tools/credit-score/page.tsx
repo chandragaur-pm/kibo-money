@@ -3,8 +3,7 @@ import EmailCapture from "@/components/EmailCapture";
 
 export const metadata = {
   title: "Credit score guide: what it is, what moves it, and how to check it free",
-  description:
-    "A plain-English guide to your credit score in India: the 300–900 range, what helps and hurts it, why no score isn't a bad score, and how to get your free report from each bureau.",
+  description: "What your credit score means, what moves it, and how to check it free.",
 };
 
 const bands: [string, string, string][] = [

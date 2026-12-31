@@ -3,7 +3,7 @@ import { q } from "@/lib/db";
 import { acceptingApplications } from "@/lib/site";
 
 // Reachable by direct link before launch, but not in menus, the sitemap or search results.
-export const metadata = { title: "Our lending partners", ...(acceptingApplications ? {} : { robots: { index: false } }) };
+export const metadata = { title: "Our lending partners", description: "Who lends on Kibo Money, and how lenders can join.", ...(acceptingApplications ? {} : { robots: { index: false } }) };
 export const dynamic = "force-dynamic";
 
 type Lender = {

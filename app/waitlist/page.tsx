@@ -1,7 +1,7 @@
 import EmailCapture from "@/components/EmailCapture";
 import LaunchStatus from "@/components/LaunchStatus";
 
-export const metadata = { title: "Join the waitlist", description: "Kibo Money opens soon. Join the waitlist with your email and we'll tell you the day loan applications open." };
+export const metadata = { title: "Join the waitlist", description: "Leave your email and we'll tell you the day loan applications open." };
 
 export default function Waitlist() {
   return (

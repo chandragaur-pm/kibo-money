@@ -1,6 +1,6 @@
 import LenderForm from "@/components/LenderForm";
 
-export const metadata = { title: "Lend with Kibo" };
+export const metadata = { title: "Lend with Kibo", description: "For banks and NBFCs: become a lending partner." };
 
 export default function Lend() {
   return (

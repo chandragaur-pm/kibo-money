@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import LaunchStatus from "@/components/LaunchStatus";
 import EmailCapture from "@/components/EmailCapture";
 
-export const metadata = { title: "Kibo Partners" };
+export const metadata = { title: "Kibo Partners", description: "For DSAs and loan agents. Registration is open." };
 
 export default function Partners() {
   return (

@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 import { q } from "@/lib/db";
 import PartnerSignup from "@/components/PartnerSignup";
 
-export const metadata = { title: "Join Kibo Partners" };
+export const metadata = { title: "Join Kibo Partners", description: "Register as a DSA or loan agent. Free to join." };
 export const dynamic = "force-dynamic";
 
 export default async function Join({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {

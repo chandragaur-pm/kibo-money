@@ -5,8 +5,7 @@ import Cta from "@/components/Cta";
 
 export const metadata = {
   title: "Real loan cost calculator",
-  description:
-    "See what a loan really costs: EMI, total interest, fees with GST and the APR. Compare flat and reducing rates, fixed, floating and hybrid loans, and check whether a no-cost EMI is really free.",
+  description: "See the real EMI, APR and total cost of any loan, with fees and GST included.",
 };
 
 const types = [

@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPost((await params).slug);
-  return p ? { title: p.title, description: p.summary, openGraph: { type: "article", title: p.title, description: p.summary, images: ["/opengraph-image.png"] }, twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: ["/twitter-image.png"] } } : {};
+  return p ? { title: p.title, description: p.summary, openGraph: { type: "article", title: p.title, description: p.summary, images: ["/opengraph-image.jpg"] }, twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: ["/twitter-image.jpg"] } } : {};
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

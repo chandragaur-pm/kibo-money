@@ -8,6 +8,11 @@ import { q } from "@/lib/db";
 import { POSTS } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
+// The preview image already carries the tagline, so the shared title is just the name.
+export const metadata = {
+  openGraph: { type: "website", siteName: "Kibo Money", locale: "en_IN", url: "/", title: "Kibo Money", images: ["/opengraph-image.jpg"] },
+  twitter: { card: "summary_large_image", title: "Kibo Money", images: ["/twitter-image.jpg"] },
+};
 
 async function startingRate(): Promise<number> {
   try {

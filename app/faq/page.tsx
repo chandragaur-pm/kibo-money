@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "FAQs" };
+export const metadata = { title: "FAQs", description: "Quick answers on loans, credit scores and your data." };
 
 const faqs: [string, string][] = [
   ["Is Kibo Money a lender?", "No. Kibo Money is a lending service provider. We help you find lenders and share your details only with the ones you choose. The RBI-regulated lender makes the decision, sets the terms and disburses the loan."],

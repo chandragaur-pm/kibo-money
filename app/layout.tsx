@@ -6,21 +6,18 @@ import EmailCapture from "@/components/EmailCapture";
 import MainNav from "@/components/MainNav";
 import { Analytics } from "@vercel/analytics/next";
 
-const DESCRIPTION =
-  "Kibo means hope. Credit for first-time borrowers, thin credit files and irregular income: see the real cost of a loan, compare lenders and share your details only with the ones you choose.";
+const DESCRIPTION = "Free loan calculator and credit guides. Loan applications opening soon.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.baseUrl),
-  title: { default: "Kibo Money — Every story deserves credit", template: "%s · Kibo Money" },
+  title: { default: "Kibo Money: every story deserves credit", template: "%s · Kibo Money" },
   description: DESCRIPTION,
   applicationName: "Kibo Money",
   openGraph: {
     type: "website",
     siteName: "Kibo Money",
     locale: "en_IN",
-    title: "Kibo Money — Every story deserves credit",
-    description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Kibo Money — Every story deserves credit", description: DESCRIPTION },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1f4278" };
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE, acceptingApplications } from "@/lib/site";
 import GrievanceForm from "@/components/GrievanceForm";
 
-export const metadata = { title: "Grievance redressal" };
+export const metadata = { title: "Grievance redressal", description: "Raise a complaint and get a reference number." };
 
 export default function Grievance() {
   const g = SITE.grievance;

@@ -1,6 +1,6 @@
 import Cta from "@/components/Cta";
 
-export const metadata = { title: "About Kibo" };
+export const metadata = { title: "About Kibo", description: "Kibo means hope. Why we built it." };
 
 export default function About() {
   return (

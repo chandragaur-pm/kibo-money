@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "How we rank lenders",
-  description: "The exact rules Kibo Money uses to decide which lenders you see and in what order. What a lender pays us never changes where it appears.",
+  description: "Lowest starting rate first, never by what a lender pays us.",
 };
 
 export default function HowWeRank() {

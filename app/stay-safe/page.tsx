@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Stay safe from loan fraud",
-  description: "How to spot fake loan apps and agents, what Kibo Money will never ask you for, and where to report fraud in India.",
+  description: "How to spot a fake loan offer, and where to report fraud.",
 };
 
 const never = [

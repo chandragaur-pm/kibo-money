@@ -1,7 +1,7 @@
 import Cta from "@/components/Cta";
 import { acceptingApplications } from "@/lib/site";
 
-export const metadata = { title: "How it works" };
+export const metadata = { title: "How it works", description: "Six steps, and you choose which lenders see your details." };
 
 const steps = [
   { t: "See your EMI first", d: "Slide to the amount you need and pick a tenure. You see an indicative EMI before you share anything." },
