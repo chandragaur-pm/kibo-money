@@ -17,18 +17,18 @@ export default function NoteArt() {
         </linearGradient>
         <clipPath id="face"><rect x="4" y="4" width="432" height="192" rx="14" /></clipPath>
       </defs>
-      <rect x="4" y="4" width="432" height="192" rx="14" fill="#f6f3e4" stroke="#cfc9ac" strokeWidth="2" />
-      <g clipPath="url(#face)" fill="none" stroke="#e2dcc2" strokeWidth="1.2">
+      <rect x="4" y="4" width="432" height="192" rx="14" fill="#ffffff" stroke="#c9d1cd" strokeWidth="2" />
+      <g clipPath="url(#face)" fill="none" stroke="#e3e9e6" strokeWidth="1.2">
         {arcs.map((r) => <circle key={r} cx="96" cy="100" r={r} />)}
         {arcs.map((r) => <circle key={"b" + r} cx="380" cy="30" r={r * 0.7} />)}
       </g>
-      <rect x="14" y="14" width="412" height="172" rx="9" fill="none" stroke="#c9c2a2" strokeWidth="1.2" strokeDasharray="2 3" />
+      <rect x="14" y="14" width="412" height="172" rx="9" fill="none" stroke="#c9d1cd" strokeWidth="1.2" strokeDasharray="2 3" />
       {/* watermark window: our own mark, not a portrait */}
-      <ellipse cx="96" cy="100" rx="54" ry="64" fill="#ece7cf" stroke="#cfc9ac" />
+      <ellipse cx="96" cy="100" rx="54" ry="64" fill="#eef1ef" stroke="#c9d1cd" />
       <g transform="translate(66,70) scale(0.3)" opacity=".75">
-        <rect x="0" y="0" width="46" height="200" rx="9" fill="#b9b293" />
-        <path d="M74 112 L150 191" stroke="#b9b293" strokeWidth="46" strokeLinecap="round" />
-        <path d="M44 124 C62 52 116 6 196 0 C194 70 146 116 56 132 Z" fill="#9fc79a" />
+        <rect x="0" y="0" width="46" height="200" rx="9" fill="#8d9c95" />
+        <path d="M74 112 L150 191" stroke="#8d9c95" strokeWidth="46" strokeLinecap="round" />
+        <path d="M44 124 C62 52 116 6 196 0 C194 70 146 116 56 132 Z" fill="#b3c13f" />
       </g>
       {/* security-thread style strip */}
       <rect x="198" y="4" width="9" height="192" fill="url(#thread)" opacity=".85" />

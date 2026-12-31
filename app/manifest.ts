@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "See your EMI, compare loan offers and share your details only with the lenders you switch on.",
     start_url: "/",
     display: "standalone",
-    background_color: "#eeecdf",
+    background_color: "#f3f5f4",
     theme_color: "#1f4278",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
