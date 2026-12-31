@@ -29,6 +29,26 @@ export default function HowItWorks() {
         ))}
       </ol>
 
+      <h2>What you&apos;ll need</h2>
+      <div className="promises">
+        <div className="card">
+          <h3>To see your options</h3>
+          <p className="muted">Your name, mobile number, date of birth, city and PIN code, work type, monthly income and the amount you need. Nothing else.</p>
+        </div>
+        <div className="card">
+          <h3>If you&apos;re salaried</h3>
+          <p className="muted">The lender you choose will usually ask for PAN, Aadhaar, recent salary slips and a few months of bank statements.</p>
+        </div>
+        <div className="card">
+          <h3>If you run a business</h3>
+          <p className="muted">Lenders usually ask for PAN, Aadhaar, about 6 months of business bank statements, and GST registration if you have it. Many want at least a year in business.</p>
+        </div>
+      </div>
+      <p className="muted">Each lender sets its own list, and you share documents with the lender you choose. We never ask for passwords or OTPs.</p>
+
+      <h2>How we choose what you see</h2>
+      <p>Lenders are shown by lowest starting rate, never by what they pay us. <a href="/how-we-rank">Read our ranking rules</a>.</p>
+
       <h2>Change your mind anytime</h2>
       <p>
         Your link includes <b>Your Kibo log</b>, which shows every lender that can see your details right now. Switch any

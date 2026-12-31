@@ -93,6 +93,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/terms">Terms of use</Link>
                 <Link href="/privacy">Privacy &amp; consent</Link>
                 <Link href="/grievance">Grievance redressal</Link>
+                <Link href="/how-we-rank">How we rank lenders</Link>
+                <Link href="/stay-safe">Stay safe from fraud</Link>
               </div>
             </div>
             {SITE.demo ? (
