@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...(acceptingApplications ? [{ url: `${SITE.baseUrl}/lenders`, lastModified: now, priority: 0.6 }] : []),
     ...PAGES.map(([p, priority]) => ({ url: `${SITE.baseUrl}${p}`, lastModified: now, priority })),
-    ...POSTS.map((p) => ({ url: `${SITE.baseUrl}/blog/${p.slug}`, lastModified: new Date(p.date), priority: 0.7 })),
+    ...POSTS.map((p) => ({ url: `${SITE.baseUrl}/blog/${p.slug}`, priority: 0.7 })),
   ];
 }
