@@ -10,12 +10,9 @@ export default function Terms() {
         <p className="eyebrow">Legal</p>
         <h1>Terms of use</h1>
       </section>
-      <div className="notice">
-        Template text for planning only. Have a lawyer draft the final terms before launch, in line with the RBI
-        Digital Lending Directions, the DPDP Act and Rules, and the Information Technology Act.
-      </div>
+      <p className="muted">Last updated 31 December 2026.</p>
       <h3>1. Who we are</h3>
-      <p>{SITE.brand} ({SITE.domain}) is operated by {SITE.legalName}, CIN {SITE.cin}, {SITE.address}. We act as a lending service provider for the regulated lenders listed on our <Link href="/lenders">lending partners</Link> page.</p>
+      <p>{SITE.brand} ({SITE.domain}){SITE.legalName ? ` is operated by ${SITE.legalName}${SITE.cin ? `, CIN ${SITE.cin}` : ""}, ${SITE.address}.` : ` is based in ${SITE.address}.`} We act as a lending service provider for the regulated lenders listed on our <Link href="/lenders">lending partners</Link> page.</p>
       <h3>2. What we do and don&apos;t do</h3>
       <p>We show you lenders you may qualify for and, with your consent, share your details with the lenders you choose. We do not lend, make credit decisions, set interest rates or collect repayments. Each lender decides on your application under its own policies.</p>
       <h3>3. Indicative information</h3>

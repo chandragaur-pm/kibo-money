@@ -4,10 +4,7 @@ export default function Privacy() {
   return (
     <div className="wrap narrow" style={{ paddingTop: 36 }}>
       <h1>Privacy &amp; consent</h1>
-      <div className="notice">
-        Template text. Have a lawyer review and replace this page before launch (RBI Digital Lending Directions,
-        DPDP Act and Rules). Policy version: {POLICY_VERSION}.
-      </div>
+      <p className="muted">Policy version {POLICY_VERSION} · Last updated 31 December 2026.</p>
       <h3>What we collect</h3>
       <p>Name, mobile number, date of birth, city, pincode, employment type, income and the loan you are looking for. We do not collect PAN, Aadhaar, bank credentials or access your phone contacts, files or location.</p>
       <h3>Who sees it</h3>

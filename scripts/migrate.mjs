@@ -35,5 +35,18 @@ for (const f of files) {
     process.exit(1);
   }
 }
+// Demo data (fictional lenders, demo partner and users) is visible only on the demo site.
+// Production switches it off; nothing is deleted, so DEMO_MODE=1 brings it back.
+const on = !skipDemo;
+const demoLenders = ["Demo Lender Alpha (NBFC)", "Demo Lender Beta (NBFC)", "Demo Lender Gamma (Bank)"];
+const demoUsers = ["partner.demo@example.com", "lender.alpha@example.com", "lender.beta@example.com", "lender.gamma@example.com"];
+try {
+  await client.query("update lenders set active = $1 where name = any($2) or name like 'Demo Lender%'", [on, demoLenders]);
+  await client.query("update users set active = $1 where email = any($2)", [on, demoUsers]);
+  await client.query("update partners set status = $1 where ref_code = 'KBDEMXP2'", [on ? "approved" : "rejected"]);
+  console.log(on ? "demo data: on" : "demo data: off");
+} catch (e) {
+  console.log("demo data toggle skipped:", e.message);
+}
 await client.end();
 console.log("Migrations up to date");

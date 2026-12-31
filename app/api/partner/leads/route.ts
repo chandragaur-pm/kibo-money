@@ -4,6 +4,7 @@ import { requireApi } from "@/lib/auth";
 import { leadFields } from "@/lib/validation";
 import { createLead } from "@/lib/leads";
 import { sendSms } from "@/lib/otp";
+import { acceptingApplications } from "@/lib/site";
 
 export async function POST(req: Request) {
   const s = await requireApi("partner");
@@ -11,6 +12,7 @@ export async function POST(req: Request) {
 
   const p = await q<{ status: string }>("select status from partners where id = $1", [s.partnerId]);
   if (p[0]?.status !== "approved") return fail("Your partner account is not approved yet", 403);
+  if (!acceptingApplications) return fail("Lead submission opens when our first lending partner goes live", 403);
   if (!rateLimit(`pl:${s.partnerId}`, 200, 60 * 60 * 1000)) return fail("Too many leads submitted this hour", 429);
 
   const body = await readJson<Record<string, unknown>>(req);

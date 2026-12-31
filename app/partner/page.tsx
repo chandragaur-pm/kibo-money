@@ -4,7 +4,7 @@ import { maskPhone } from "@/lib/validation";
 import PartnerLeadForm from "@/components/PartnerLeadForm";
 import LogoutButton from "@/components/LogoutButton";
 import InviteLink from "@/components/InviteLink";
-import { SITE } from "@/lib/site";
+import { SITE, acceptingApplications } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 const inr = (n: number | string | null) => (n === null ? "—" : "₹" + Number(n).toLocaleString("en-IN"));
@@ -65,7 +65,12 @@ export default async function PartnerHome() {
         </div>
       )}
       <div className="grid two" style={{ alignItems: "start" }}>
-        <PartnerLeadForm />
+        {acceptingApplications ? <PartnerLeadForm /> : (
+          <div className="card">
+            <h3>Add a lead</h3>
+            <p className="muted">Lead submission opens when our first lending partner goes live. We&apos;ll email you the day it does. Meanwhile, your invite link above works now.</p>
+          </div>
+        )}
         <div>
           <h3>Your leads</h3>
           <div className="tablewrap">

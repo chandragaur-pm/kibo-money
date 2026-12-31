@@ -1,32 +1,37 @@
-// Company details shown across the public website. Every value in [brackets] is a
-// placeholder: replace them with the real details before launch. RBI's Digital
-// Lending Directions expect the LSP's grievance officer, and the regulated lenders
-// it works with, to be shown on the website.
+// RBI's Digital Lending Directions expect the LSP's legal entity, grievance officer and
+// the regulated lenders it works with to be shown on the website before it takes
+// applications.
+// Company details shown across the public website. Leave a value empty ("") until it
+// is real: empty values are hidden on the site, never shown as placeholders.
 export const SITE = {
   // Pre-launch switch. While false, the public site invites borrowers to join the
   // waitlist instead of applying, so we never advertise loans we cannot yet place.
   // Turn it on once at least one lending partner has signed. The /apply journey
   // itself keeps working either way (for testing and partner demos).
   lendingLive: false,
-  baseUrl: process.env.APP_URL || "https://kibo.money",
-  // Public demo: shows a banner, demo logins and on-screen OTPs. Set DEMO_MODE=1.
+  baseUrl: process.env.APP_URL || "https://kibomoney.in",
+  // Public demo: shows a banner, demo logins, demo lenders and on-screen OTPs. Set DEMO_MODE=1.
+  // Off in production.
   demo: process.env.DEMO_MODE === "1",
-  partnerAgreementVersion: "2026-11-draft1",
+  partnerAgreementVersion: "2026-12",
   brand: "Kibo Money",
-  domain: "kibo.money",
+  domain: "kibomoney.in",
   tagline: "Every story deserves credit.",
-  legalName: "[Legal entity name] Private Limited",
-  cin: "[CIN]",
-  address: "[Registered office address], Bengaluru, Karnataka [PIN]",
+  legalName: "",
+  cin: "",
+  address: "Bengaluru, Karnataka",
   supportEmail: "kibo.money@zohomail.in",
   partnersEmail: "kibo.money@zohomail.in",
-  supportPhone: "[+91 XXXXX XXXXX]",
-  supportHours: "[Mon–Sat, 10am–6pm IST]",
+  supportPhone: "",
+  supportHours: "Mon–Sat, 10am–6pm IST",
   grievance: {
-    name: "[Grievance officer name]",
+    name: "",
     email: "kibo.money@zohomail.in",
-    phone: "[+91 XXXXX XXXXX]",
-    address: "[Address for written complaints]",
-    responseDays: "[7 working days]",
+    phone: "",
+    address: "",
+    responseDays: "7 working days",
   },
 };
+
+/** Applications (direct and via partners) are accepted only once lending is live, or on the demo site. */
+export const acceptingApplications = SITE.lendingLive || SITE.demo;

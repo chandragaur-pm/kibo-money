@@ -80,12 +80,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 sample data. When live, loans will be offered, approved and disbursed solely by RBI-regulated lenders, with
                 Kibo Money acting as a lending service provider. We will never charge borrowers a fee or guarantee approval.
               </p>
-            ) : (
+            ) : SITE.lendingLive && SITE.legalName ? (
             <p className="legal">
-              {SITE.brand} is a loan marketplace operated by {SITE.legalName} (CIN {SITE.cin}), acting as a lending
+              {SITE.brand} is a loan marketplace operated by {SITE.legalName}{SITE.cin ? ` (CIN ${SITE.cin})` : ""}, acting as a lending
               service provider. Loans are offered, approved and disbursed solely by the RBI-regulated lenders listed on
               our <Link href="/lenders">lending partners</Link> page; terms, pricing and approval are decided by them.
               Offers shown are indicative. We never charge borrowers a fee and never guarantee approval.
+            </p>
+            ) : (
+            <p className="legal">
+              {SITE.brand} is launching soon and is not yet taking loan applications. Loans will be offered, approved and
+              disbursed solely by RBI-regulated lenders, with {SITE.brand} acting as a lending service provider. We will
+              never charge borrowers a fee and never guarantee approval.
             </p>
             )}
           </div>

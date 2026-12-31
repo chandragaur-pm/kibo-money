@@ -12,14 +12,13 @@ export default function Grievance() {
         <h1>Grievance redressal</h1>
         <p className="lead">If something went wrong, tell us. We aim to resolve complaints within {g.responseDays}.</p>
       </section>
-      <div className="notice">Replace the placeholders with the real nodal grievance officer before launch.</div>
       <div className="card">
         <h3>Nodal grievance officer</h3>
         <p>
-          <b>{g.name}</b><br />
-          Email: {g.email}<br />
-          Phone: {g.phone}<br />
-          Write to: {g.address}
+          {g.name ? <><b>{g.name}</b><br /></> : null}
+          Email: <a href={`mailto:${g.email}`}>{g.email}</a>
+          {g.phone ? <><br />Phone: {g.phone}</> : null}
+          {g.address ? <><br />Write to: {g.address}</> : null}
         </p>
       </div>
       <h3>How to raise a complaint</h3>

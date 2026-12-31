@@ -15,7 +15,7 @@ export default function Contact() {
         <div className="card">
           <h3>Borrowers</h3>
           <p className="muted">Questions about your application or your Kibo log.</p>
-          <p>{SITE.supportEmail}<br />{SITE.supportPhone}<br /><span className="muted">{SITE.supportHours}</span></p>
+          <p>{SITE.supportEmail}{SITE.supportPhone ? <><br />{SITE.supportPhone}</> : null}<br /><span className="muted">{SITE.supportHours}</span></p>
         </div>
         <div className="card">
           <h3>Partners</h3>
@@ -29,7 +29,7 @@ export default function Contact() {
         </div>
         <div className="card">
           <h3>Registered office</h3>
-          <p className="muted">{SITE.legalName}<br />CIN {SITE.cin}<br />{SITE.address}</p>
+          <p className="muted">{SITE.legalName ? <>{SITE.legalName}<br /></> : null}{SITE.cin ? <>CIN {SITE.cin}<br /></> : null}{SITE.address}</p>
         </div>
       </div>
     </div>

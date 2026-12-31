@@ -4,8 +4,10 @@ import { leadFields } from "@/lib/validation";
 import { createLead } from "@/lib/leads";
 import { issueOtp } from "@/lib/otp";
 import { PLATFORM_CONSENT_TEXT, POLICY_VERSION } from "@/lib/consent";
+import { acceptingApplications } from "@/lib/site";
 
 export async function POST(req: Request) {
+  if (!acceptingApplications) return fail("Applications open soon. Join the waitlist to hear first.", 403);
   const ip = clientIp(req);
   if (!rateLimit(`apply:${ip}`, 10, 60 * 60 * 1000)) return fail("Too many attempts. Try again later.", 429);
 

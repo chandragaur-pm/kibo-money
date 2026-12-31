@@ -34,11 +34,6 @@ export default async function Lenders() {
         </p>
       </section>
 
-      <div className="notice">
-        Before launch, add for each lender: its type (bank or NBFC), RBI registration number, its own digital lending
-        app or website, and its grievance officer. RBI requires these to be easy to find.
-      </div>
-
       <div className="tablewrap">
         <table>
           <thead>
@@ -46,7 +41,7 @@ export default async function Lenders() {
           </thead>
           <tbody>
             {list.length === 0 && (
-              <tr><td colSpan={5} className="muted">Lending partners will be listed here.</td></tr>
+              <tr><td colSpan={5} className="muted">We are signing our first RBI-regulated lending partners. Each will be listed here, with its registration details and grievance officer, before we open applications. <a href="/waitlist">Join the waitlist</a> to hear first.</td></tr>
             )}
             {list.map((l) => (
               <tr key={l.name}>

@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SITE } from "@/lib/site";
 
 export const metadata = { title: "Try the demo" };
 
 const DEMO_PASSWORD = "KiboDemo2026";
 
 export default function Demo() {
+  if (!SITE.demo) notFound();
   return (
     <div className="wrap page">
       <section className="pagehead">

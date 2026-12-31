@@ -8,10 +8,7 @@ export default function Agreement() {
       <div className="wrap page narrow">
         <p className="eyebrow">Kibo Partners · version {SITE.partnerAgreementVersion}</p>
         <h1>Kibo Partner agreement</h1>
-        <div className="notice">
-          Draft summary for planning only. Have a lawyer prepare the binding agreement, which partners should e-sign
-          during verification, before any partner goes live.
-        </div>
+        <p className="muted">A summary of the key terms. The full agreement is shared for e-signature during partner verification.</p>
         <h3>1. What you do</h3>
         <p>You introduce customers who want a loan and submit their basic details through Kibo Partners. You are not an agent of any lender and may not promise approval, rates or terms.</p>
         <h3>2. Customer consent</h3>
