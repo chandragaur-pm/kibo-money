@@ -5,6 +5,7 @@ import NoteArt from "@/components/NoteArt";
 import Cta from "@/components/Cta";
 import { SITE } from "@/lib/site";
 import { q } from "@/lib/db";
+import { POSTS } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,13 @@ async function startingRate(): Promise<number> {
     return 12;
   }
 }
+
+const TOOLS = [
+  { href: "/tools/loan-cost", tag: "Calculator", title: "Real loan cost", text: "Flat or reducing, fixed or floating, or “no-cost” EMI. See the EMI, the APR and a year-by-year schedule, fees and GST included.", cta: "Check the real cost" },
+  { href: "/tools/credit-score", tag: "Guide", title: "Your credit score", text: "What the number means, what moves it, and how to get your free report from each bureau. No PAN needed here.", cta: "Understand my score" },
+  { href: "/stay-safe", tag: "Safety", title: "Spot a fake loan offer", text: "The warning signs, what we will never ask you for, and where to report fraud.", cta: "Stay safe" },
+  { href: "/how-we-rank", tag: "Transparency", title: "How we rank lenders", text: "Our exact rules, in the open. What a lender pays us never changes where it appears.", cta: "Read the rules" },
+];
 
 export default async function Home() {
   const rate = await startingRate();
@@ -44,6 +52,18 @@ export default async function Home() {
           <Meter rate={rate} live={SITE.lendingLive} />
         </div>
       </section>
+      <h2 className="section-title">Free to use today</h2>
+      <section className="tool-grid">
+        {TOOLS.map((t) => (
+          <Link href={t.href} className="card tool-card" key={t.href}>
+            <span className="tool-tag">{t.tag}</span>
+            <h3>{t.title}</h3>
+            <p className="muted">{t.text}</p>
+            <span className="tool-cta">{t.cta} →</span>
+          </Link>
+        ))}
+      </section>
+      <h2 className="section-title">Where we are</h2>
       <LaunchStatus />
       <h2 className="section-title">Sound familiar?</h2>
       <section className="promises pains">
@@ -93,17 +113,19 @@ export default async function Home() {
           </p>
         </div>
       </section>
-      <section style={{ marginTop: 40 }}>
-        <div className="card" style={{ display: "flex", gap: 20, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-          <div>
-            <h3>Same rate, <b>different cost</b></h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Flat or reducing, fixed or floating, &quot;no-cost&quot; or normal EMI: see what a loan really costs, fees and
-              GST included, before you sign.
-            </p>
-          </div>
-          <Link className="btn" href="/tools/loan-cost">Check the real cost</Link>
-        </div>
+      <div className="section-row">
+        <h2 className="section-title">Read before you borrow</h2>
+        <Link href="/blog">All articles →</Link>
+      </div>
+      <section className="tool-grid three">
+        {POSTS.filter((p) => p.tag !== "Our story").slice(0, 3).map((p) => (
+          <Link href={`/blog/${p.slug}`} className="card tool-card" key={p.slug}>
+            <span className="tool-tag">{p.tag}</span>
+            <h3>{p.title}</h3>
+            <p className="muted">{p.summary}</p>
+            <span className="tool-cta">Read →</span>
+          </Link>
+        ))}
       </section>
       <section style={{ marginTop: 40 }}>
         <div className="card side-partner" style={{ display: "flex", gap: 20, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>

@@ -35,7 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/how-it-works">How it works</Link>
               <Link href="/lenders">Lenders</Link>
               <Link href="/tools/loan-cost">Loan cost</Link>
-              <Link href="/about">About</Link>
+              <Link href="/tools/credit-score">Credit score</Link>
+              <Link href="/stay-safe">Stay safe</Link>
               <Link href="/blog">Blog</Link>
               <Link href="/partners">Kibo Partners</Link>
               <Link href="/login">Sign in</Link>
