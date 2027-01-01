@@ -28,7 +28,7 @@ export default function Contact() {
           <p><Link href="/grievance">Grievance redressal</Link></p>
         </div>
         <div className="card">
-          <h3>Registered office</h3>
+          <h3>{SITE.cin ? "Registered office" : "Location"}</h3>
           <p className="muted">{SITE.legalName ? <>{SITE.legalName}<br /></> : null}{SITE.cin ? <>CIN {SITE.cin}<br /></> : null}{SITE.address}</p>
         </div>
       </div>

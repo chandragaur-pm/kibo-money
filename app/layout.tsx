@@ -72,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/partners">Kibo Partners</Link>
                 <Link href="/lend">Become a lending partner</Link>
                 <Link href="/contact">Contact us</Link>
+                <a href="https://x.com/kibomoney_in" target="_blank" rel="noopener noreferrer">Follow us on X</a>
               </div>
               <div>
                 <h4>Legal</h4>
