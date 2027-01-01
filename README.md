@@ -8,6 +8,8 @@ Built by [Chandra Gaur](https://www.linkedin.com/in/chandragaur-pm/), a lending 
 
 ![Kibo Money home page](docs/screens/home.jpg)
 
+**[See every page, with its address and a picture →](docs/PAGES.md)**
+
 ## The problem
 
 - **Borrowers:** "no credit history" gets treated as "bad credit". People apply blindly to app after app, collect credit checks and rejections, re-send the same documents, and wait with no update. Hidden costs (flat rates, "no-cost" EMI) and fake loan apps make it worse.
