@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Art from "@/components/Art";
 import { SITE } from "@/lib/site";
 
 // Shows where each onboarding journey stands. Flip SITE.lendingLive when the first lender signs.
@@ -33,6 +34,7 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
     <section className="launch-status" aria-label="Launch status">
       {items.map((i) => (
         <div className="card ls-card" key={i.key}>
+          <Art name={i.key === "borrower" ? "apply" : "partner"} />
           <div className="ls-top">
             <span className="ls-who">{i.who}</span>
             <span className={`ls-badge ${i.tone}`}><span className="ls-dot" />{i.status}</span>

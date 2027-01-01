@@ -293,3 +293,13 @@ header.top .wrap{flex-wrap:nowrap;height:62px;padding-top:0;padding-bottom:0}
 .herogrid>*{min-width:0}
 @media(max-width:420px){.meter{padding:18px}.meter .three{grid-template-columns:repeat(2,minmax(0,1fr))}.meter .three div:last-child{grid-column:1/-1}}
 @media(max-width:480px){.hero p .btn{margin-bottom:10px}}
+
+.card:has(>.art){overflow:hidden}
+.card>.art{margin:-22px -22px 18px}
+.art svg{display:block;width:100%;height:auto;max-height:190px;font-family:inherit}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:430px;margin-top:26px}
+.people figure{margin:0;text-align:center}
+.people svg{display:block;width:100%;height:auto;border-radius:18px}
+.people figcaption{font-size:13px;font-weight:600;color:var(--muted);margin-top:7px;line-height:1.3}
+.pface{display:block;width:76px;height:auto;border-radius:16px;flex:none}
+@media(max-width:600px){.swipe{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:4px 20px 14px;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}.swipe>.card{flex:0 0 80%;scroll-snap-align:start}}
