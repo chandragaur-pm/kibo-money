@@ -7,7 +7,7 @@ import InviteLink from "@/components/InviteLink";
 import { SITE, acceptingApplications } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-const inr = (n: number | string | null) => (n === null ? "—" : "₹" + Number(n).toLocaleString("en-IN"));
+const inr = (n: number | string | null) => (n === null ? "-" : "₹" + Number(n).toLocaleString("en-IN"));
 
 export default async function PartnerHome() {
   const s = await requirePage("partner");
@@ -82,7 +82,7 @@ export default async function PartnerHome() {
                   <tr key={l.id}>
                     <td>{l.full_name}<br /><span className="muted">{maskPhone(l.phone)} · {inr(l.loan_amount)}</span></td>
                     <td><span className="pill">{l.phone_verified_at ? l.status : "awaiting customer"}</span></td>
-                    <td className="muted">{l.lenders || "—"}</td>
+                    <td className="muted">{l.lenders || "-"}</td>
                     <td>{inr(l.payout)}</td>
                   </tr>
                 ))}

@@ -69,7 +69,7 @@ export default function LenderForm({ source }: { source: string }) {
         </div>
       </fieldset>
       <div className="row">
-        <div><label htmlFor="lf-states">States or cities you serve</label><input id="lf-states" name="states" maxLength={200} placeholder="e.g. All India, or Karnataka and Tamil Nadu" /></div>
+        <div><label htmlFor="lf-states">States or cities you serve</label><input id="lf-states" name="states" maxLength={200} placeholder="e.g. All India, or Haryana and Delhi" /></div>
         <div>
           <label htmlFor="lf-int">How would you like to receive cases?</label>
           <select id="lf-int" name="integration" defaultValue="Not sure yet">

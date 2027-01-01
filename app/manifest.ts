@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kibo Money — Every story deserves credit",
+    name: "Kibo Money - Every story deserves credit",
     short_name: "Kibo Money",
-    description: "See your EMI, compare loan offers and share your details only with the lenders you switch on.",
+    description: "Check your EMI, compare lenders and apply only to the ones you choose.",
     start_url: "/",
     display: "standalone",
     background_color: "#f3f5f4",

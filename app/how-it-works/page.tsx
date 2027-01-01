@@ -1,15 +1,16 @@
+import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 import { acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "How it works", description: "Six steps, and you choose which lenders see your details." };
 
 const steps = [
-  { t: "See your EMI first", d: "Slide to the amount you need and pick a tenure. You see an indicative EMI before you share anything." },
-  { t: "Tell us a little about you", d: "Name, mobile, date of birth, city, work and income. No PAN, Aadhaar, bank passwords, contacts or location." },
-  { t: "Verify your mobile", d: "We send a one-time code by SMS. Only you can open your offers." },
-  { t: "See lenders you may qualify for", d: "Listed by lowest starting rate and nothing else. Each shows its amount range, rate range and tenure." },
-  { t: "Switch on the lenders you choose", d: "You read exactly what will be shared, with whom and why, and confirm. Lenders you leave off never see you." },
-  { t: "The lender takes it from there", d: "The lender checks your application, makes its decision and, if it approves, sends you its own key fact statement and agreement." },
+  { a: "emi", t: "Check your EMI", d: "Select the loan amount and tenure to see your approximate EMI. No personal details needed." },
+  { a: "details", t: "Fill basic details", d: "Name, mobile number, date of birth, city, work type and income. We do not ask for PAN or Aadhaar at this step." },
+  { a: "verify", t: "Verify mobile number", d: "Enter the OTP sent to your mobile. Do not share this OTP with anyone." },
+  { a: "rank", t: "Compare lenders", d: "See lenders you may be eligible for, with their loan amount, interest rate and tenure." },
+  { a: "consent", t: "Select lenders", d: "Choose where you want to apply. Your details go only to the lenders you select." },
+  { a: "kfs", t: "Approval and disbursal", d: "The lender verifies your documents. If approved, you get the key fact statement and loan agreement before disbursal." },
 ];
 
 export default function HowItWorks() {
@@ -17,58 +18,59 @@ export default function HowItWorks() {
     <div className="wrap page">
       <section className="pagehead">
         <p className="eyebrow">How it works</p>
-        <h1>Six steps. <b>You hold the switch.</b></h1>
-        <p className="lead">No branch visits, no calls from lenders you never chose, and no filling the same form ten times. Kibo Money helps you find lenders; the lender you choose decides on your loan and sets its terms.</p>
-        {!acceptingApplications && <p><b>Opening soon.</b> Loan applications aren&apos;t open yet. This is how it will work when our first lending partner is live.</p>}
+        <h1>How to apply for a loan <b>on Kibo Money</b></h1>
+        <p className="lead">Fill one form, compare lenders and apply only to the ones you choose. The lender checks your application and decides the loan amount, interest rate and approval.</p>
+        {!acceptingApplications && <p><b>Opening soon.</b> Loan applications aren&apos;t open yet. These are the steps once our first lending partner joins.</p>}
       </section>
 
-      <ol className="steps">
+      <ol className="steps steps-art">
         {steps.map((s, i) => (
           <li key={s.t} className="card">
+            <Art name={s.a} />
             <span className="num">{i + 1}</span>
             <div><h3>{s.t}</h3><p className="muted">{s.d}</p></div>
           </li>
         ))}
       </ol>
 
-      <h2>What you&apos;ll need</h2>
-      <div className="promises">
+      <h2>Documents required</h2>
+      <div className="promises swipe">
         <div className="card">
-          <h3>To see your options</h3>
-          <p className="muted">Your name, mobile number, date of birth, city and PIN code, work type, monthly income and the amount you need. Nothing else.</p>
+          <Art name="details" />
+          <h3>To compare lenders</h3>
+          <p className="muted">Only basic details: name, mobile number, date of birth, city, PIN code, work type, monthly income and loan amount.</p>
         </div>
         <div className="card">
-          <h3>If you&apos;re salaried</h3>
-          <p className="muted">The lender you choose will usually ask for PAN, Aadhaar, recent salary slips and a few months of bank statements.</p>
+          <Art name="salaried" />
+          <h3>For salaried</h3>
+          <p className="muted">PAN, Aadhaar, latest salary slips and bank statements for the last few months.</p>
         </div>
         <div className="card">
-          <h3>If you run a business</h3>
-          <p className="muted">Lenders usually ask for PAN, Aadhaar, about 6 months of business bank statements, and GST registration if you have it. Many want at least a year in business.</p>
+          <Art name="shop" />
+          <h3>For self-employed</h3>
+          <p className="muted">PAN, Aadhaar, bank statements for about 6 months and GST registration, if you have it. Many lenders need at least 1 year in business.</p>
         </div>
       </div>
-      <p className="muted">Each lender sets its own list, and you share documents with the lender you choose. You enter your one-time code only on this website. We never ask for it, or any password, by call or message.</p>
+      <p className="muted">The final document list depends on the lender. Enter your OTP only on this website. We never ask for OTP or passwords on call or message.</p>
 
-      <h2>How we choose what you see</h2>
-      <p>Lenders are shown by lowest starting rate, never by what they pay us. <a href="/how-we-rank">Read our ranking rules</a>.</p>
+      <h2>How lenders are listed</h2>
+      <p>Lenders with the lowest starting interest rate are shown first. Our commission does not change the order. <a href="/how-we-rank">Know more</a></p>
 
-      <h2>Change your mind anytime</h2>
+      <h2>How to withdraw consent</h2>
       <p>
-        Your link includes <b>Your Kibo log</b>, which shows every lender that can see your details right now. Switch any
-        lender off, or withdraw everything, in one tap. Withdrawing stops further sharing; a lender that has already
-        received your details must handle them under its own privacy policy and the law.
+        Open your link and go to <b>Your Kibo log</b>. You can see which lenders have your details and stop sharing with one or all of them. A lender that already has your details will handle them as per its own privacy policy and the law.
       </p>
 
-      <h2>What it costs</h2>
+      <h2>Fees and charges</h2>
       <p>
-        Nothing, for you. Kibo Money is paid by lenders, and only when a loan is disbursed. Any fees on the loan itself,
-        such as processing fees, are charged by the lender and shown in its key fact statement before you sign.
+        Kibo Money does not charge borrowers. Lenders pay us after the loan is disbursed. The lender may charge a processing fee and other charges, which are shown in the key fact statement before you sign.
       </p>
 
       <section className="ctaband card">
         {acceptingApplications ? (
           <div><h3>Ready to see your options?</h3><p className="muted">Checking does not affect your credit score.</p></div>
         ) : (
-          <div><h3>Want to know when we open?</h3><p className="muted">Leave your email and we&apos;ll write the day applications start.</p></div>
+          <div><h3>Want to apply for a loan?</h3><p className="muted">Join the waitlist and we will inform you when applications open.</p></div>
         )}
         <Cta />
       </section>

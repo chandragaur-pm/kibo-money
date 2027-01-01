@@ -7,24 +7,24 @@ type Mode = "borrower" | "partner" | "newsletter";
 const COPY: Record<Mode, { title: string; text: string; button: string; done: string; doneText: string }> = {
   borrower: {
     title: "Join the waitlist",
-    text: "Just your email. We'll write once, the day Kibo Money opens for loan applications.",
+    text: "Enter your email and we will inform you when loan applications open.",
     button: "Join the waitlist",
-    done: "You're on the list.",
-    doneText: "We'll email you the day applications open. No spam, and we never share your email.",
+    done: "You have joined the waitlist",
+    doneText: "We will email you when applications open. We do not share your email with anyone.",
   },
   partner: {
     title: "Get partner launch updates",
-    text: "Not ready to register yet? Leave your email and we'll tell you when lead submission opens.",
+    text: "Not ready to register now? Leave your email and we will inform you when lead submission starts.",
     button: "Notify me",
-    done: "Thanks, you're on the partner list.",
-    doneText: "We'll email you when Kibo Partners opens for lead submission.",
+    done: "Thank you. We have added your email.",
+    doneText: "We will email you when Kibo Partners opens for lead submission.",
   },
   newsletter: {
     title: "The Kibo Money newsletter",
-    text: "Plain-English guides on loans, credit scores and real borrowing costs. One email a fortnight, at most.",
+    text: "Simple guides on loans, EMI and credit score. Not more than one email in two weeks.",
     button: "Subscribe",
-    done: "You're subscribed.",
-    doneText: "Look out for our next issue. Every email has a one-click unsubscribe link.",
+    done: "You have subscribed",
+    doneText: "You will get our next newsletter by email. You can unsubscribe at any time.",
   },
 };
 
@@ -71,7 +71,7 @@ export default function EmailCapture({
       <div className="ec-row">
         <label className="sr-only" htmlFor={`ec-${source}`}>Email address</label>
         <input id={`ec-${source}`} name="email" type="email" required placeholder="you@example.com" autoComplete="email" maxLength={120} />
-        <button className="btn" disabled={busy}>{busy ? "Please wait…" : c.button}</button>
+        <button className="btn" disabled={busy}>{busy ? "Please wait..." : c.button}</button>
       </div>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
       {mode !== "newsletter" && (
@@ -80,7 +80,7 @@ export default function EmailCapture({
         </label>
       )}
       {err && <div className="err">{err}</div>}
-      <p className="ec-fine">We only use your email for this. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+      <p className="ec-fine">We use your email only for this. You can unsubscribe at any time. <a href="/privacy">Privacy</a></p>
     </form>
   );
 }

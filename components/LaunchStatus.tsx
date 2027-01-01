@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Art from "@/components/Art";
 import { SITE } from "@/lib/site";
 
 // Shows where each onboarding journey stands. Flip SITE.lendingLive when the first lender signs.
@@ -13,7 +14,7 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
       title: "Loan applications",
       text: live
         ? "Check your eligibility and choose the lenders who see your details."
-        : "We'll email you the day applications open.",
+        : "Applications are not open yet. Leave your email and we will inform you when we start.",
       cta: live ? { href: "/apply", label: "Check eligibility" } : { href: "/waitlist", label: "Join the waitlist" },
     },
     {
@@ -24,8 +25,8 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
       title: "Kibo Partners",
       text: live
         ? "Add leads, send consent links and track every case to payout."
-        : "Register now and get verified before launch.",
-      cta: { href: "/partners/join", label: "Register as a partner" },
+        : "DSA registration is open. Register now and get verified before we launch.",
+      cta: { href: "/partners/join", label: "Register as a DSA partner" },
     },
   ].sort((a, b) => (a.key === focus ? -1 : b.key === focus ? 1 : 0));
 
@@ -33,6 +34,7 @@ export default function LaunchStatus({ focus }: { focus?: "borrower" | "partner"
     <section className="launch-status" aria-label="Launch status">
       {items.map((i) => (
         <div className="card ls-card" key={i.key}>
+          <Art name={i.key === "borrower" ? "apply" : "partner"} />
           <div className="ls-top">
             <span className="ls-who">{i.who}</span>
             <span className={`ls-badge ${i.tone}`}><span className="ls-dot" />{i.status}</span>

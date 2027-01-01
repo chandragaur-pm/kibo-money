@@ -117,7 +117,7 @@ export default function LeadPage({ params }: { params: Promise<{ token: string }
               <label key={o.lender_id} className={"offer" + (on ? " on" : "")} style={{ fontWeight: 400, margin: "10px 0" }}>
                 <span>
                   <b>{o.lender_name}</b>
-                  <small>Up to {inr(o.indicative_amount)} · from {o.rate_min}% p.a. · {o.tenure_min}–{o.tenure_max} months</small>
+                  <small>Up to {inr(o.indicative_amount)} · from {o.rate_min}% p.a. · {o.tenure_min}-{o.tenure_max} months</small>
                 </span>
                 <input type="checkbox" className="switch" aria-label={`Share my details with ${o.lender_name}`} disabled={already} checked={on}
                   onChange={(e) => setPicked(e.target.checked ? [...picked, o.lender_id] : picked.filter((x) => x !== o.lender_id))} />
@@ -146,7 +146,7 @@ export default function LeadPage({ params }: { params: Promise<{ token: string }
           {d.ineligible && d.ineligible.length > 0 && (
             <>
               <h2>Lenders whose criteria you do not currently meet</h2>
-              {d.ineligible.map((i) => <p key={i.lender_id} className="muted">{i.lender_name} — {i.reason}</p>)}
+              {d.ineligible.map((i) => <p key={i.lender_id} className="muted">{i.lender_name} - {i.reason}</p>)}
             </>
           )}
 

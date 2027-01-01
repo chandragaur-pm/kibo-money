@@ -8,9 +8,10 @@ export default function Contact() {
     <div className="wrap page">
       <section className="pagehead">
         <p className="eyebrow">Contact</p>
-        <h1>Talk to <b>a person.</b></h1>
-        <p className="lead">We reply to every message. Never share your OTP, PIN or passwords with anyone, including us.</p>
+        <h1>Contact <b>us</b></h1>
+        <p className="lead">We reply to every email. Please do not share your OTP, PIN or passwords with anyone, including us.</p>
       </section>
+      <p>Quick help: <Link href="/faq">FAQs</Link> and <Link href="/glossary">loan glossary</Link></p>
       <div className="grid two">
         <div className="card">
           <h3>Borrowers</h3>
@@ -28,7 +29,12 @@ export default function Contact() {
           <p><Link href="/grievance">Grievance redressal</Link></p>
         </div>
         <div className="card">
-          <h3>Registered office</h3>
+          <h3>Follow us on X</h3>
+          <p className="muted">Loan tips, EMI guides and updates on when applications open.</p>
+          <p><a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">{SITE.xHandle}</a></p>
+        </div>
+        <div className="card">
+          <h3>{SITE.cin ? "Registered office" : "Location"}</h3>
           <p className="muted">{SITE.legalName ? <>{SITE.legalName}<br /></> : null}{SITE.cin ? <>CIN {SITE.cin}<br /></> : null}{SITE.address}</p>
         </div>
       </div>

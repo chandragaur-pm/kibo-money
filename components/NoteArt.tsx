@@ -5,7 +5,7 @@
 export default function NoteArt() {
   const arcs = [30, 52, 74, 96, 118, 140];
   return (
-    <svg className="noteart" viewBox="0 0 440 200" role="img" aria-label="Illustration of a cream note with the numeral 500" xmlns="http://www.w3.org/2000/svg">
+    <svg className="noteart" viewBox="0 0 440 200" role="img" aria-label="Kibo Money illustration with the amount 500 rupees" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="shift" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#1782b8" />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import LaunchStatus from "@/components/LaunchStatus";
+import Art from "@/components/Art";
 import EmailCapture from "@/components/EmailCapture";
 
 export const metadata = { title: "Kibo Partners", description: "For DSAs and loan agents. Registration is open." };
@@ -11,11 +12,9 @@ export default function Partners() {
       <div className="wrap page">
         <section className="pagehead">
           <p className="eyebrow">Kibo Partners · for DSAs and channel partners</p>
-          <h1>Your customers trust you. <b>Give them more lenders.</b></h1>
+          <h1>Become a loan DSA partner <b>with Kibo Money</b></h1>
           <p className="lead">
-            Your customers come to you because you sit with them, sort their papers and follow up when a lender goes
-            quiet. Kibo Partners gives that work more lenders to reach, one place to track every file, and payouts you
-            can see.
+            You already help customers with documents and follow-ups. With Kibo Partners you can reach more lenders, track all your files in one place and see the payout for each case.
           </p>
           <p>
             <Link className="btn" href="/partners/join">Become a partner</Link>{" "}
@@ -25,32 +24,32 @@ export default function Partners() {
 
         <LaunchStatus focus="partner" />
 
-        <h2>Sound familiar?</h2>
-        <div className="promises pains">
-          <div className="card"><p className="pain">&ldquo;Same file, five portals.&rdquo;</p><p className="muted">Enter a lead once. Your customer sees every lender on Kibo whose loan amounts and terms fit, and picks the ones to apply to.</p></div>
-          <div className="card"><p className="pain">&ldquo;Status? Let me check and call you back.&rdquo;</p><p className="muted">No more status calls, WhatsApp follow-ups or Excel trackers. Every case shows which lender has it and where it stands, through to disbursal.</p></div>
-          <div className="card"><p className="pain">&ldquo;Payout? Next month, maybe.&rdquo;</p><p className="muted">Your payout is worked out on disbursal, per lender, and shown against every case, so there&apos;s nothing to argue about later.</p></div>
+        <h2>Problems DSAs face every day</h2>
+        <div className="promises pains swipe">
+          <div className="card"><Art name="portals" /><p className="pain">&ldquo;I fill the same details on five lender portals&rdquo;</p><p className="muted">Submit the lead once. Your customer sees all matching lenders on Kibo Money and selects where to apply.</p></div>
+          <div className="card"><Art name="status" /><p className="pain">&ldquo;Customers keep calling me for loan status&rdquo;</p><p className="muted">See the status of every case in your dashboard, from login to disbursal. No need to maintain Excel sheets.</p></div>
+          <div className="card"><Art name="waiting" /><p className="pain">&ldquo;I do not know when my payout will come&rdquo;</p><p className="muted">Your payout is calculated when the loan is disbursed and is shown against each case.</p></div>
         </div>
 
-        <h2>What you get</h2>
-        <div className="promises four">
-          <div className="card"><h3><b>One</b> form, many lenders</h3><p className="muted">Enter a lead once. Your customer sees every lender they may qualify for.</p></div>
-          <div className="card"><h3><b>Consent</b> done right</h3><p className="muted">Lenders are getting stricter about sourced cases. Your customer verifies by SMS and switches on lenders themselves, and every consent is recorded with its exact text and time, which protects you if a customer ever disputes it.</p></div>
-          <div className="card"><h3><b>Live</b> case tracking</h3><p className="muted">See which lender has each case, its status and when it disburses.</p></div>
-          <div className="card"><h3><b>Clear</b> payouts</h3><p className="muted">Payout is calculated on disbursal, per lender, and shown against every case.</p></div>
+        <h2>Benefits of joining Kibo Partners</h2>
+        <div className="promises four swipe">
+          <div className="card"><Art name="oneform" /><h3>One form, multiple lenders</h3><p className="muted">Submit customer details once. They see all lenders they may be eligible for.</p></div>
+          <div className="card"><Art name="verify" /><h3>Proper customer consent</h3><p className="muted">Customers give consent by SMS and OTP. We keep a record, so you are safe if there is a dispute.</p></div>
+          <div className="card"><Art name="track" /><h3>Case tracking</h3><p className="muted">Check which lender has the case, its current status and disbursal date.</p></div>
+          <div className="card"><Art name="ledger" /><h3>Transparent payouts</h3><p className="muted">See the payout for each disbursed case and each lender.</p></div>
         </div>
 
-        <h2>How partnering works</h2>
-        <ol className="steps">
-          <li className="card"><span className="num">1</span><div><h3>Register</h3><p className="muted">Sign up with your business details. We verify you before your account goes live.</p></div></li>
-          <li className="card"><span className="num">2</span><div><h3>Add a lead</h3><p className="muted">Your customer gets an SMS link to verify and choose lenders. You never share their data on their behalf.</p></div></li>
-          <li className="card"><span className="num">3</span><div><h3>Track and earn</h3><p className="muted">Follow each case to disbursal. Your payout is calculated automatically.</p></div></li>
+        <h2>How to become a partner</h2>
+        <ol className="steps steps-art">
+          <li className="card"><Art name="register" /><span className="num">1</span><div><h3>Register online</h3><p className="muted">Fill in your business details. We verify every partner before activating the account.</p></div></li>
+          <li className="card"><Art name="lead" /><span className="num">2</span><div><h3>Submit a lead</h3><p className="muted">Your customer gets an SMS link to verify their mobile number and select lenders.</p></div></li>
+          <li className="card"><Art name="earn" /><span className="num">3</span><div><h3>Track and earn</h3><p className="muted">Track the case till disbursal. Your payout is calculated automatically.</p></div></li>
         </ol>
 
         <div style={{ maxWidth: 560, margin: "28px 0" }}>
           <EmailCapture mode="partner" source="partners-page" />
         </div>
-        <p className="muted">Questions about partnering? Write to <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.</p>
+        <p className="muted">Have a question? Write to us at <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.</p>
       </div>
     </div>
   );

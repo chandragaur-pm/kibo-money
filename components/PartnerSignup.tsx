@@ -6,7 +6,7 @@ const PRODUCTS: [string, string][] = [
   ["personal_loan", "Personal loan"], ["business_loan", "Business loan"], ["home_loan", "Home loan"],
   ["lap", "Loan against property"], ["gold_loan", "Gold loan"], ["vehicle_loan", "Vehicle loan"], ["credit_card", "Credit card"],
 ];
-const VOLUMES = ["Just starting", "Under ₹25 lakh", "₹25 lakh – ₹1 crore", "₹1 – ₹5 crore", "Over ₹5 crore"];
+const VOLUMES = ["Just starting", "Under ₹25 lakh", "₹25 lakh - ₹1 crore", "₹1 - ₹5 crore", "Over ₹5 crore"];
 
 export default function PartnerSignup({ refCode, referrer }: { refCode?: string; referrer?: string }) {
   const [err, setErr] = useState("");
@@ -98,7 +98,7 @@ export default function PartnerSignup({ refCode, referrer }: { refCode?: string;
       <fieldset>
         <legend>3. Your work</legend>
         <label>Cities or districts you source from</label>
-        <input name="cities_served" required placeholder="e.g. Bengaluru, Mysuru, Tumakuru" />
+        <input name="cities_served" required placeholder="e.g. Gurgaon, Delhi, Noida" />
         <label>Products you source</label>
         <div className="chips">
           {PRODUCTS.map(([k, l]) => (
