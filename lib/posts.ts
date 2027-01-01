@@ -1,11 +1,14 @@
 // Blog posts for kibomoney.in. Each post is a list of blocks: a paragraph (string),
-// a heading ({ h }) or a bullet list ({ ul }). Social posts on LinkedIn and X link here.
+// a heading ({ h }) or a bullet list ({ ul }). Link inside text like [words](/page).
+// seoTitle is the shorter title for Google; the page itself shows title.
+// Social posts on LinkedIn and X link here.
 export type Block = string | { h: string } | { ul: string[] };
-export type Post = { slug: string; title: string; date: string; summary: string; tag: string; body: Block[] };
+export type Post = { slug: string; title: string; seoTitle?: string; date: string; summary: string; tag: string; body: Block[] };
 
 export const POSTS: Post[] = [
   {
     slug: "your-first-loan-is-a-beginning",
+    seoTitle: "First loan: how it builds your credit history",
     title: "Your first loan is a beginning, not a one-off",
     date: "2026-12-31",
     tag: "Credit access",
@@ -17,7 +20,7 @@ export const POSTS: Post[] = [
       { h: "What changes after you repay well" },
       {
         ul: [
-          "You now have a credit history that any lender can see on your bureau report.",
+          "You now have a credit history that any lender can see on your [credit report](/tools/credit-score).",
           "Your score starts to reflect how you actually behave, not just the absence of a record.",
           "Lenders who have seen you repay on time are more willing to offer a second loan, often at a better rate or with a higher limit.",
         ],
@@ -30,7 +33,7 @@ export const POSTS: Post[] = [
           "Borrow only what you need, at an EMI that fits comfortably. A smaller loan repaid on time beats a bigger one you struggle with.",
           "Set up auto-debit so you never miss a due date by accident.",
           "Don't apply to many lenders at once. Each full application can trigger a credit check.",
-          "Check the real cost, including fees and GST, before you sign. Our real loan cost calculator shows it in a minute.",
+          "Check the real cost, including fees and GST, before you sign. Our [loan EMI calculator](/tools/loan-cost) shows it in a minute.",
         ],
       },
       "So take your first loan carefully and repay it on time.",
@@ -47,10 +50,10 @@ export const POSTS: Post[] = [
       { h: "What's open today" },
       {
         ul: [
-          "The real loan cost calculator. Compare flat and reducing rates, fixed and floating, and see what \"no-cost\" EMI really costs once GST and fees are added.",
-          "Simple guides on credit, EMIs and staying safe from fake loan apps.",
-          "Kibo Partners onboarding for DSAs and channel partners. Register now and we verify your business ahead of launch.",
-          "The waitlist. Leave your email and we'll write once, the day loan applications open.",
+          "The [loan EMI calculator](/tools/loan-cost). Compare flat and reducing rates, fixed and floating, and see what \"no-cost\" EMI really costs once GST and fees are added.",
+          "Simple guides on credit, EMIs and [staying safe from fake loan apps](/stay-safe).",
+          "[Kibo Partners registration](/partners) for DSAs and channel partners. Register now and we verify your business ahead of launch.",
+          "The [waitlist](/waitlist). Leave your email and we'll write once, the day loan applications open.",
         ],
       },
       { h: "What's next" },
@@ -69,6 +72,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "flat-rate-vs-reducing-rate",
+    seoTitle: "Flat rate vs reducing rate: 10% flat is about 18%",
     title: "A 10% flat rate is really about 18%: flat vs reducing interest, explained",
     date: "2026-12-31",
     tag: "Loan basics",
@@ -82,12 +86,13 @@ export const POSTS: Post[] = [
       { h: "Converting one to the other" },
       "That 10% flat loan, expressed as a reducing rate, is about 17.9% a year. Both say 10%, but the cost is very different. This is why a flat rate is often quoted on consumer durable, two-wheeler and some personal loans: it looks smaller.",
       { h: "The one question to ask" },
-      "Ask: \"What is the annual percentage rate (APR), including all fees?\" Regulated lenders must show the APR in the key fact statement before you sign. If a lender can't or won't tell you, walk away.",
-      "Try your own numbers in our real loan cost calculator. It converts flat to reducing, adds fees and GST, and shows the APR.",
+      "Ask: \"What is the [annual percentage rate (APR)](/glossary#apr), including all fees?\" Regulated lenders must show the APR in the [key facts statement (KFS)](/glossary#kfs) before you sign. If a lender can't or won't tell you, walk away.",
+      "Try your own numbers in our [loan EMI calculator](/tools/loan-cost). It converts flat to reducing, adds fees and GST, and shows the APR.",
     ],
   },
   {
     slug: "is-no-cost-emi-really-free",
+    seoTitle: "Is no-cost EMI really free? GST and hidden charges",
     title: "Is \"no-cost EMI\" really free?",
     date: "2026-12-31",
     tag: "Loan basics",
@@ -106,7 +111,7 @@ export const POSTS: Post[] = [
       "A ₹30,000 phone on a 6-month no-cost EMI where the bank charges 15% interest: the interest is about ₹1,330, given back as a discount. But GST on that interest is about ₹240, and a ₹199 processing fee becomes about ₹235 with GST. You pay roughly ₹475 more than the sticker price.",
       { h: "When it's still worth it" },
       "If you'd otherwise dip into an emergency fund or pay with a high-interest credit card balance, a few hundred rupees may be a fair price for spreading the cost. Just make the choice with the real number in front of you.",
-      "Our real loan cost calculator has a no-cost EMI tab: enter the price, tenure, rate and fee, and it shows exactly what you pay.",
+      "Our [loan EMI calculator](/tools/loan-cost) has a no-cost EMI tab: enter the price, tenure, rate and fee, and it shows exactly what you pay.",
     ],
   },
   {
@@ -122,13 +127,14 @@ export const POSTS: Post[] = [
       "A first job with no credit history. Income that arrives as UPI payments instead of a payslip. A gig, a small shop, a seasonal business. A score that dipped once, years ago, after a hard year. None of these people are bad borrowers. Many repay every obligation they have, every month. But to a scorecard built for salaried, well-documented customers, they look like risk.",
       "There are lenders who serve them well. They look at bank statements, GST returns or cash flows, not just a bureau score. The problem is finding them, and applying to many at once without your details travelling further than you meant.",
       { h: "What Kibo Money does" },
-      "We bring those lenders into one place. You see which ones may consider your application, ordered by lowest starting rate and nothing else. You switch on only the lenders you choose, and only they see your details.",
+      "We bring those lenders into one place. You see which ones may consider your application, [ordered by lowest starting rate](/how-we-rank) and nothing else. You switch on only the lenders you choose, and only they see your details.",
       { h: "What hope doesn't mean" },
-      "Hope isn't a guarantee. We are a lending service provider, not a lender, and every decision is made by a regulated bank or NBFC. We won't promise you a loan. We will promise you a fair look, honest information and control over your data. That is what our tagline means: every story deserves credit.",
+      "Hope isn't a guarantee. We are a [lending service provider](/glossary#lsp), not a lender, and every decision is made by a regulated bank or NBFC. We won't promise you a loan. We will promise you a fair look, honest information and control over your data. That is what our tagline means: every story deserves credit.",
     ],
   },
   {
     slug: "credit-invisible-india",
+    seoTitle: "Loan with no credit history: why it gets rejected",
     title: "Credit-invisible: why good borrowers get turned away",
     date: "2026-11-24",
     tag: "Credit access",
@@ -136,7 +142,7 @@ export const POSTS: Post[] = [
     body: [
       "If your loan was rejected, you may think you did something wrong. In many cases, the lender just did not have enough information about you.",
       { h: "Thin file, no file" },
-      "Lenders lean on credit bureau reports to judge risk. If you've never had a loan or credit card, your report is empty, a \"no file\". If you've had only one or two small products, it is a \"thin file\". Either way, a lender relying only on the bureau has little to go on, and many say no by default.",
+      "Lenders lean on [credit bureau](/glossary#cic) reports to judge risk. If you've never had a loan or credit card, your report is empty, a \"no file\". If you've had only one or two small products, it is a [\"thin file\"](/glossary#thin-file). Either way, a lender relying only on the bureau has little to go on, and many say no by default.",
       { h: "Irregular income" },
       "Many people earn well but irregularly: freelancers, delivery partners, shop owners, consultants. Without a fixed monthly salary slip, standard checklists struggle, even when the bank account shows steady money coming in.",
       { h: "What helps" },
@@ -145,7 +151,7 @@ export const POSTS: Post[] = [
           "Apply with lenders that underwrite on more than the bureau score, for example on bank statements or business data.",
           "Start small. A modest first loan repaid on time builds the history that opens bigger doors.",
           "Keep income flowing through one bank account, so it's easy to show.",
-          "Check your own credit report for errors at least once a year, and get them corrected.",
+          "[Check your own credit report](/tools/credit-score) for errors at least once a year, and get them corrected.",
           "Avoid applying to many lenders at once in a short span; it can look like credit hunger.",
         ],
       },
@@ -154,6 +160,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "spot-a-fake-loan-app",
+    seoTitle: "How to check if a loan app is real or fake",
     title: "How to spot a fake loan app, and what a real one must show you",
     date: "2026-11-24",
     tag: "Safety",
@@ -165,20 +172,21 @@ export const POSTS: Post[] = [
         ul: [
           "Find the lender's name. Every genuine loan comes from a bank or an RBI-registered NBFC, and the app must tell you which one. If you can't find it, stop.",
           "Look the app up in RBI's directory of digital lending apps, which lists apps deployed by regulated lenders.",
-          "Ask for the Key Fact Statement. A genuine lender shows you the annual percentage rate and every fee before you sign.",
+          "Ask for the [Key Facts Statement](/glossary#kfs). A genuine lender shows you the annual percentage rate and every fee before you sign.",
           "Never pay anything upfront to \"release\" a loan, and never pay into a personal account. A real loan is disbursed straight to your bank account.",
           "Be wary of apps that ask for your contacts, photos or files. They are not needed to judge a loan.",
           "Know the grievance officer. Every lender and lending app must name one, with contact details.",
         ],
       },
       { h: "If something has gone wrong" },
-      "Stop paying any unofficial charge, keep screenshots of messages and calls, report the app, and file a complaint with the National Cyber Crime Reporting Portal (cybercrime.gov.in) or by calling 1930. For a regulated lender that doesn't resolve your complaint, you can approach the RBI Ombudsman at cms.rbi.org.in.",
+      "Stop paying any unofficial charge, keep screenshots of messages and calls, [report the app](/stay-safe), and file a complaint with the National Cyber Crime Reporting Portal (cybercrime.gov.in) or by calling 1930. For a regulated lender that doesn't resolve your complaint, you can approach the RBI Ombudsman at cms.rbi.org.in.",
       { h: "Where Kibo Money stands" },
       "We name every lending partner on our website, never charge borrowers, never ask for contacts or photos, and show you exactly what will be shared before you agree.",
     ],
   },
   {
     slug: "your-data-your-switch",
+    seoTitle: "Loan data consent: who can see your details",
     title: "Your data, your switch: how consent works on Kibo Money",
     date: "2026-11-24",
     tag: "Privacy",
@@ -186,23 +194,24 @@ export const POSTS: Post[] = [
     body: [
       "When you apply for a loan online, you often don't know where your details end up. That is why so many people get calls from lenders they never chose.",
       { h: "One switch per lender" },
-      "On Kibo Money, after you verify your mobile number, you see the lenders you may qualify for. Each has its own switch. A lender sees your details only after you switch it on and confirm. Lenders you leave off never see you.",
+      "On Kibo Money, after you verify your mobile number, you see the lenders you may qualify for ([see how it works](/how-it-works)). Each has its own switch. A lender sees your details only after you switch it on and confirm. Lenders you leave off never see you.",
       { h: "You see exactly what you agree to" },
       "Before you confirm, we show the exact text of what will be shared, with whom and why. We record that text, the time and the policy version with your consent, so there is never any doubt about what you agreed to.",
       { h: "Change your mind anytime" },
-      "Your link includes Your Kibo log: every lender that can see your details right now. Switch any lender off, or withdraw everything, in one tap. Withdrawing stops any further sharing.",
+      "Your link includes Your Kibo log: every lender that can see your details right now. Switch any lender off, or [withdraw everything](/privacy), in one tap. Withdrawing stops any further sharing.",
       { h: "What we never collect" },
       "We don't ask for your contacts, photos, files or location, and we don't ask for PAN, Aadhaar or bank passwords to show you options.",
     ],
   },
   {
     slug: "for-dsas-one-form-many-lenders",
+    seoTitle: "How loan DSAs can apply to many lenders with one form",
     title: "For DSAs: one form, many lenders",
     date: "2026-11-24",
     tag: "Kibo Partners",
     summary: "How Kibo Partners helps DSAs and channel partners place more cases, keep consent clean and see every payout.",
     body: [
-      "If you source loans for a living, you know the routine: one customer, several lender portals, the same details typed again and again, and little visibility once a file leaves your hands.",
+      "If you work as a [loan DSA](/glossary#dsa), you know the routine: one customer, several lender portals, the same details typed again and again, and little visibility once a file leaves your hands.",
       { h: "What Kibo Partners gives you" },
       {
         ul: [
@@ -215,7 +224,7 @@ export const POSTS: Post[] = [
       { h: "Why consent matters to you" },
       "Lenders are tightening how they accept sourced cases. A case with a recorded, customer-given consent for that specific lender is a cleaner case, and protects you if a customer ever disputes how their data was used.",
       { h: "Join as a founding partner" },
-      "We're onboarding our first DSAs and channel partners now. Sign up on our partners page; we verify every partner before going live.",
+      "We're onboarding our first DSAs and channel partners now. [Register as a DSA partner](/partners); we verify every partner before going live.",
     ],
   },
 ];

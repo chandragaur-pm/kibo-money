@@ -1,10 +1,11 @@
+import { Breadcrumbs } from "@/components/JsonLd";
 import Art from "@/components/Art";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Stay safe from loan fraud",
-  description: "How to spot a fake loan offer, and where to report fraud.",
+  title: "Loan fraud: how to spot fake loan offers and report them",
+  description: "Check the signs of a fake loan app, call or agent before you apply. Know where to report loan fraud in India, including the 1930 helpline.",
 };
 
 const never = [
@@ -25,6 +26,7 @@ const signs = [
 export default function StaySafe() {
   return (
     <div className="wrap page narrow">
+      <Breadcrumbs trail={[["Loan fraud alert", "/stay-safe"]]} />
       <section className="pagehead">
         <p className="eyebrow">Loan fraud alert</p>
         <h1>How to stay safe from <b>loan fraud</b></h1>

@@ -1,11 +1,13 @@
+import { Breadcrumbs } from "@/components/JsonLd";
+import ReadMore from "@/components/ReadMore";
 import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
 import LoanCost from "@/components/LoanCost";
 import Cta from "@/components/Cta";
 
 export const metadata = {
-  title: "Real loan cost calculator",
-  description: "See the real EMI, APR and total cost of any loan, with fees and GST included.",
+  title: "Loan EMI calculator with APR and total cost",
+  description: "Calculate your loan EMI, total interest, processing fee with GST and APR. Compare flat and reducing rates and check no-cost EMI. Free, no sign-up.",
 };
 
 const types = [
@@ -27,6 +29,7 @@ const faqs = [
 export default function LoanCostPage() {
   return (
     <div className="wrap page">
+      <Breadcrumbs trail={[["Loan EMI calculator", "/tools/loan-cost"]]} />
       <section className="pagehead">
         <p className="eyebrow">Free tool</p>
         <h1>Loan EMI calculator <b>with total cost</b></h1>
@@ -59,6 +62,8 @@ export default function LoanCostPage() {
           <details key={f.q} className="card"><summary>{f.q}</summary><p>{f.a}</p></details>
         ))}
       </div>
+
+      <ReadMore slugs={["flat-rate-vs-reducing-rate", "is-no-cost-emi-really-free"]} />
 
       <p className="fine" style={{ marginTop: 24 }}>
         For information only, not financial advice. Results are estimates; actual EMIs, fees, GST and APR are set by

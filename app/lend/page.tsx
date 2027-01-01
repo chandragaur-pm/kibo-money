@@ -1,7 +1,7 @@
 import Art from "@/components/Art";
 import LenderForm from "@/components/LenderForm";
 
-export const metadata = { title: "Lend with Kibo", description: "For banks and NBFCs: become a lending partner." };
+export const metadata = { title: "For banks and NBFCs: become a lending partner", description: "Partner with Kibo Money to receive loan applications with recorded customer consent, matched to your lending policy." };
 
 export default function Lend() {
   return (

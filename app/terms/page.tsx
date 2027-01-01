@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE, acceptingApplications } from "@/lib/site";
 
-export const metadata = { title: "Terms of use" };
+export const metadata = { title: "Terms of use", description: "Terms for using the Kibo Money website, calculators and waitlist." };
 
 export default function Terms() {
   return (

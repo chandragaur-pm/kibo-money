@@ -2,8 +2,8 @@ import Art from "@/components/Art";
 import Link from "next/link";
 
 export const metadata = {
-  title: "How we rank lenders",
-  description: "Lowest starting rate first, never by what a lender pays us.",
+  title: "How we list lenders",
+  description: "Lenders with the lowest starting interest rate are shown first. Commission does not change the order.",
 };
 
 export default function HowWeRank() {

@@ -327,3 +327,4 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:700px){.gl-list{grid-template-columns:1fr}}
 @media(max-width:820px){.footgrid{grid-template-columns:1fr 1fr;gap:20px}.footgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:700px){.gl-list{gap:8px}.gl-list .card{padding:12px 15px}.gl-list dt{font-size:16px}.gl-list dd{font-size:14px;margin-top:3px}}
+.gl-list .card{scroll-margin-top:90px}.gl-list .card:target{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}

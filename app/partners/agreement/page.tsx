@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Kibo Partner agreement" };
+export const metadata = { title: "Kibo Partner agreement", description: "Terms for DSAs and connectors who join Kibo Partners." };
 
 export default function Agreement() {
   return (

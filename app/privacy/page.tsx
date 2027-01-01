@@ -1,5 +1,7 @@
 import { POLICY_VERSION } from "@/lib/consent";
 
+export const metadata = { title: "Privacy and consent", description: "What details Kibo Money collects, why we need them, who can see them and how you can withdraw your consent." };
+
 export default function Privacy() {
   return (
     <div className="wrap narrow" style={{ paddingTop: 36 }}>

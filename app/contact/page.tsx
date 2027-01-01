@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Contact us", description: "Get in touch with Kibo Money." };
+export const metadata = { title: "Contact us", description: "Contact Kibo Money for questions on loans, DSA partnership or lending partnership. Email hello@kibomoney.in." };
 
 export default function Contact() {
   return (

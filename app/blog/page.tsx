@@ -3,7 +3,7 @@ import EmailCapture from "@/components/EmailCapture";
 import Link from "next/link";
 import { POSTS } from "@/lib/posts";
 
-export const metadata = { title: "Blog", description: "Notes from Kibo Money on credit access, safe borrowing and consent." };
+export const metadata = { title: "Loan and credit score guides", description: "Simple guides on loan interest, credit score, no-cost EMI, fake loan apps and DSA business in India." };
 
 export default function Blog() {
   return (

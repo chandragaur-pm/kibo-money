@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import LaunchStatus from "@/components/LaunchStatus";
 import Meter from "@/components/Meter";
@@ -36,6 +37,12 @@ export default async function Home() {
   const rate = await startingRate();
   return (
     <div className="wrap">
+      <JsonLd data={{
+        "@graph": [
+          { "@type": "Organization", "@id": `${SITE.baseUrl}/#organization`, name: SITE.brand, url: SITE.baseUrl, logo: `${SITE.baseUrl}/apple-icon.png`, email: SITE.supportEmail, slogan: SITE.tagline, sameAs: [SITE.xUrl] },
+          { "@type": "WebSite", "@id": `${SITE.baseUrl}/#website`, name: SITE.brand, url: SITE.baseUrl, publisher: { "@id": `${SITE.baseUrl}/#organization` } },
+        ],
+      }} />
       <section className="hero">
         <div className="herogrid">
           <div>

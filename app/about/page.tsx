@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 
-export const metadata = { title: "About Kibo", description: "Kibo means hope. Why we built it." };
+export const metadata = { title: "About Kibo Money", description: "Kibo means hope in Japanese. Kibo Money helps borrowers find banks and NBFCs, even if they are new to credit or have no salary slip." };
 
 export default function About() {
   return (
