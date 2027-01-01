@@ -23,6 +23,8 @@ export const SITE = {
   supportEmail: "hello@kibomoney.in",
   partnersEmail: "partners@kibomoney.in",
   supportPhone: "",
+  xUrl: "https://x.com/kibomoney_in",
+  xHandle: "@kibomoney_in",
   supportHours: "Mon-Sat, 10am-6pm IST",
   grievance: {
     name: "",

@@ -28,6 +28,11 @@ export default function Contact() {
           <p><Link href="/grievance">Grievance redressal</Link></p>
         </div>
         <div className="card">
+          <h3>Follow us on X</h3>
+          <p className="muted">Loan tips, EMI guides and updates on when applications open.</p>
+          <p><a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">{SITE.xHandle}</a></p>
+        </div>
+        <div className="card">
           <h3>{SITE.cin ? "Registered office" : "Location"}</h3>
           <p className="muted">{SITE.legalName ? <>{SITE.legalName}<br /></> : null}{SITE.cin ? <>CIN {SITE.cin}<br /></> : null}{SITE.address}</p>
         </div>

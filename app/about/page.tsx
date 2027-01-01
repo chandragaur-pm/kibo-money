@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 
@@ -54,6 +55,10 @@ export default function About() {
           <p className="muted">We are a lending service provider (LSP). Loan approval is always decided by the bank or NBFC.</p>
         </div>
       </div>
+
+      <p style={{ marginTop: 28 }}>
+        For loan tips and launch updates, follow us on X: <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">{SITE.xHandle}</a>
+      </p>
 
       <section className="ctaband card">
         <div>
