@@ -10,6 +10,8 @@ Built by [Chandra Gaur](https://www.linkedin.com/in/chandragaur-pm/), a lending 
 
 **[See every page, with its address and a picture →](docs/PAGES.md)**
 
+**About the company:** [Vision, mission and objectives](docs/VISION.md) | [What is ahead in 2027](docs/ROADMAP-2027.md) | [How we think](docs/HOW-WE-THINK.md)
+
 ## The problem
 
 - **Borrowers:** "no credit history" gets treated as "bad credit". People apply blindly to app after app, collect credit checks and rejections, re-send the same documents, and wait with no update. Hidden costs (flat rates, "no-cost" EMI) and fake loan apps make it worse.
