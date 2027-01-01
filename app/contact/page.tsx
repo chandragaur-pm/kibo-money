@@ -11,6 +11,7 @@ export default function Contact() {
         <h1>Contact <b>us</b></h1>
         <p className="lead">We reply to every email. Please do not share your OTP, PIN or passwords with anyone, including us.</p>
       </section>
+      <p>Quick help: <Link href="/faq">FAQs</Link> and <Link href="/glossary">loan glossary</Link></p>
       <div className="grid two">
         <div className="card">
           <h3>Borrowers</h3>

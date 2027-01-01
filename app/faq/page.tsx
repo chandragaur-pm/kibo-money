@@ -34,7 +34,7 @@ export default function Faq() {
         ))}
       </div>
       <p className="muted" style={{ marginTop: 18 }}>
-        Need more help? <Link href="/contact">Contact us</Link> or reach our <Link href="/grievance">grievance officer</Link>.
+        Not sure about a loan term? See our <Link href="/glossary">loan glossary</Link>. Need more help? <Link href="/contact">Contact us</Link> or reach our <Link href="/grievance">grievance officer</Link>.
       </p>
     </div>
   );

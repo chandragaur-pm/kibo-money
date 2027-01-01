@@ -63,7 +63,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {acceptingApplications && <Link href="/lenders">Our lending partners</Link>}
                 <Link href="/tools/loan-cost">Loan EMI calculator</Link>
                 <Link href="/tools/credit-score">Credit score guide</Link>
-                <Link href="/faq">FAQs</Link>
                 <Link href="/blog">Blog</Link>
               </div>
               <div>
@@ -71,16 +70,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/about">About Kibo</Link>
                 <Link href="/partners">Kibo Partners</Link>
                 <Link href="/lend">Become a lending partner</Link>
-                <Link href="/contact">Contact us</Link>
                 <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">Follow us on X</a>
+              </div>
+              <div>
+                <h4>Help</h4>
+                <Link href="/faq">FAQs</Link>
+                <Link href="/glossary">Loan glossary</Link>
+                <Link href="/stay-safe">Loan fraud alert</Link>
+                <Link href="/grievance">Raise a complaint</Link>
+                <Link href="/contact">Contact us</Link>
               </div>
               <div>
                 <h4>Legal</h4>
                 <Link href="/terms">Terms of use</Link>
                 <Link href="/privacy">Privacy &amp; consent</Link>
-                <Link href="/grievance">Grievance redressal</Link>
                 <Link href="/how-we-rank">How we list lenders</Link>
-                <Link href="/stay-safe">Loan fraud alert</Link>
               </div>
             </div>
             {SITE.demo ? (

@@ -18,6 +18,7 @@ export default function MainNav({ live, showLenders }: { live: boolean; showLend
         { href: "/how-it-works", label: "How it works", hint: "Steps to apply for a loan" },
         { href: "/tools/loan-cost", label: "Loan EMI calculator", hint: "EMI, APR and total cost" },
         { href: "/tools/credit-score", label: "Credit score guide", hint: "How to check it for free" },
+        { href: "/glossary", label: "Loan glossary", hint: "Meaning of EMI, APR, FOIR and more" },
         { href: "/stay-safe", label: "Loan fraud alert", hint: "How to identify fake loan offers" },
         ...(showLenders ? [{ href: "/lenders", label: "Our lenders", hint: "Who actually lends" }] : []),
       ],
