@@ -8,11 +8,11 @@ export const metadata = {
 };
 
 const bands: [string, string, string][] = [
-  ["750–900", "Strong", "Most lenders see you as low risk. You're more likely to get approved and to be offered better rates."],
-  ["700–749", "Good", "Approval is likely with many lenders, though the best rates may need a higher score."],
-  ["650–699", "Fair", "Some lenders will say yes, often with a higher rate or a smaller amount."],
-  ["550–649", "Weak", "Many lenders will hesitate. Fixing missed payments and high card use helps most."],
-  ["300–549", "Poor", "Approval is hard. Focus on clearing overdue amounts and paying every EMI on time."],
+  ["750-900", "Strong", "Most lenders see you as low risk. You're more likely to get approved and to be offered better rates."],
+  ["700-749", "Good", "Approval is likely with many lenders, though the best rates may need a higher score."],
+  ["650-699", "Fair", "Some lenders will say yes, often with a higher rate or a smaller amount."],
+  ["550-649", "Weak", "Many lenders will hesitate. Fixing missed payments and high card use helps most."],
+  ["300-549", "Poor", "Approval is hard. Focus on clearing overdue amounts and paying every EMI on time."],
 ];
 
 const factors: [string, string, string][] = [
@@ -34,16 +34,15 @@ export default function CreditScore() {
   return (
     <div className="wrap page narrow">
       <section className="pagehead">
-        <p className="eyebrow">Free guide</p>
-        <h1>Your credit score, <b>without the jargon.</b></h1>
+        <p className="eyebrow">Credit score guide</p>
+        <h1>What is a credit score <b>and how to check it free</b></h1>
         <p className="lead">
-          What the number means, what moves it, and how to check it for free without hurting it. If you&apos;ve been told
-          &ldquo;no&rdquo; because of your score, or because you don&apos;t have one, start here.
+          Lenders check your credit score before approving a loan or credit card. Here you can read what a good score is, what affects it and how to get your free credit report.
         </p>
       </section>
 
       <section className="artrow"><Art name="score" /><div>
-      <h2>What a credit score is</h2>
+      <h2>Meaning of credit score</h2>
       <p>
         A credit score is a three-digit number, from 300 to 900, that sums up how you&apos;ve handled loans and credit cards.
         It&apos;s worked out by credit bureaus (also called credit information companies) from what lenders report to them
@@ -52,7 +51,7 @@ export default function CreditScore() {
       </p>
       </div></section>
 
-      <h2>What the ranges usually mean</h2>
+      <h2>Credit score range</h2>
       <div className="tablewrap">
         <table>
           <thead><tr><th>Score</th><th>Band</th><th>What it usually means</th></tr></thead>
@@ -63,16 +62,15 @@ export default function CreditScore() {
       </div>
       <p className="muted">Every lender sets its own cut-offs, so treat these as a rough guide, not a rule.</p>
 
-      <h2>What moves your score</h2>
+      <h2>What affects your credit score</h2>
       <div className="faq">
         {factors.map(([a, t, d]) => (<div key={t} className="card artrow small"><Art name={a} /><div><h3>{t}</h3><p className="muted">{d}</p></div></div>))}
       </div>
 
       <section className="artrow"><Art name="nohistory" /><div>
-      <h2>No score yet? You&apos;re not alone</h2>
+      <h2>If you do not have a credit score</h2>
       <p>
-        If you&apos;ve never had a loan or credit card, the bureau may show no score at all. That&apos;s not a black mark. It
-        just means lenders have less to go on. A small loan or a secured card, repaid on time, starts your history. Read{" "}
+        If you&apos;ve never had a loan or credit card, the bureau may show no score at all. This does not mean your score is bad. It means lenders do not have enough information about you. A small loan or a secured card, repaid on time, starts your history. Read{" "}
         <Link href="/blog/your-first-loan-is-a-beginning">why your first loan is a beginning</Link>.
       </p>
       </div></section>
@@ -88,7 +86,7 @@ export default function CreditScore() {
         Kibo Money doesn&apos;t pull your credit report to show you this guide, and we never ask for your PAN to check a score.
       </p>
 
-      <h2>Myths, busted</h2>
+      <h2>Common myths about credit score</h2>
       <div className="faq">
         {myths.map(([m, a]) => (
           <details key={m} className="card"><summary>{m}</summary><p className="muted">{a}</p></details>
@@ -103,7 +101,7 @@ export default function CreditScore() {
       </p>
 
       <section className="ctaband card">
-        <div><h3>Know the real cost before you borrow</h3><p className="muted">See your EMI, total interest and APR in a minute.</p></div>
+        <div><h3>Calculate your loan EMI</h3><p className="muted">Check EMI, total interest and APR before you apply.</p></div>
         <Link className="btn" href="/tools/loan-cost">Open the calculator</Link>
       </section>
 

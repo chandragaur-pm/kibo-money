@@ -13,7 +13,7 @@ export const PRODUCTS = [
 ] as const;
 const productKeys = PRODUCTS.map((p) => p[0]) as [string, ...string[]];
 
-export const VOLUMES = ["Just starting", "Under ₹25 lakh", "₹25 lakh – ₹1 crore", "₹1 – ₹5 crore", "Over ₹5 crore"] as const;
+export const VOLUMES = ["Just starting", "Under ₹25 lakh", "₹25 lakh - ₹1 crore", "₹1 - ₹5 crore", "Over ₹5 crore"] as const;
 
 const upper = (s: unknown) => (typeof s === "string" ? s.trim().toUpperCase() : s);
 
@@ -65,4 +65,4 @@ export function newRefCode(): string {
   return "KB" + Array.from(b, (x) => a[x % a.length]).join("").slice(0, 6);
 }
 
-export const maskAccount = (n: string | null) => (n ? "XXXX" + n.slice(-4) : "—");
+export const maskAccount = (n: string | null) => (n ? "XXXX" + n.slice(-4) : "-");

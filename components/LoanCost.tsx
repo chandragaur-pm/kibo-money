@@ -5,7 +5,7 @@ import {
   type Method, type Scenario, type OnChange, type EmiOffer,
 } from "@/lib/loanmath";
 
-const inr = (n: number) => (n < 0 ? "−₹" : "₹") + Math.round(Math.abs(n)).toLocaleString("en-IN");
+const inr = (n: number) => (n < 0 ? "-₹" : "₹") + Math.round(Math.abs(n)).toLocaleString("en-IN");
 const pct = (n: number) => n.toFixed(2) + "%";
 
 type Tab = "cost" | "rate" | "offer";
@@ -228,7 +228,7 @@ function OfferTab() {
         <Num label="EMI months" value={months} step={3} min={1} onChange={setMonths} />
         <Pills label="What kind of EMI offer is it?" value={offer} onChange={setOffer}
           options={[{ v: "instant", t: "No-cost: instant discount" }, { v: "cashback", t: "No-cost: cashback later" }, { v: "normal", t: "Normal EMI" }]} />
-        <Num label="Card EMI interest rate" suffix="% a year" value={bankRate} step={0.5} onChange={setBankRate} hint="Usually 13–18% for credit card EMIs. Check your card's EMI page." />
+        <Num label="Card EMI interest rate" suffix="% a year" value={bankRate} step={0.5} onChange={setBankRate} hint="Usually 13-18% for credit card EMIs. Check your card's EMI page." />
         <Num label="Bank processing fee" suffix="₹" value={feeRs} step={50} onChange={setFeeRs} hint="We add 18% GST on the fee." />
         <Num label="Discount only if you pay in full" suffix="₹" value={payFullDiscount} step={500} onChange={setPayFullDiscount}
           hint="Some shops drop a discount when you choose EMI. Enter it here to compare fairly." />

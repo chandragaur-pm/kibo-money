@@ -10,8 +10,8 @@ export default function Blog() {
     <div className="wrap page">
       <section className="pagehead">
         <p className="eyebrow">Blog</p>
-        <h1>Stories about <b>credit.</b></h1>
-        <p className="lead">Plain-English notes on borrowing safely, being seen by lenders, and how we build Kibo Money.</p>
+        <h1>Kibo Money <b>blog</b></h1>
+        <p className="lead">Simple articles on loans, EMI, credit score and safe borrowing.</p>
       </section>
       <div className="postgrid">
         {POSTS.map((p) => (
@@ -20,7 +20,7 @@ export default function Blog() {
             <span className="eyebrow">{p.tag}</span>
             <h3>{p.title}</h3>
             <p className="muted">{p.summary}</p>
-            <span className="tool-cta">Read →</span>
+            <span className="tool-cta">Read more</span>
           </Link>
         ))}
       </div>

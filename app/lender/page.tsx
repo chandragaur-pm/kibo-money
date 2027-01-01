@@ -4,7 +4,7 @@ import CaseForm from "@/components/CaseForm";
 import LogoutButton from "@/components/LogoutButton";
 
 export const dynamic = "force-dynamic";
-const inr = (n: number | string | null) => (n === null ? "—" : "₹" + Number(n).toLocaleString("en-IN"));
+const inr = (n: number | string | null) => (n === null ? "-" : "₹" + Number(n).toLocaleString("en-IN"));
 
 export default async function LenderHome() {
   const s = await requirePage("lender");
@@ -27,7 +27,7 @@ export default async function LenderHome() {
   return (
     <div className="wrap" style={{ paddingTop: 30 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h1>{s.name} — cases</h1>
+        <h1>{s.name} - cases</h1>
         <LogoutButton />
       </div>
       <p className="muted">Only customers who chose and consented to share with your institution appear here.</p>

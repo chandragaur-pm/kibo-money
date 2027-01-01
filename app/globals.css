@@ -106,7 +106,7 @@ h2{margin:30px 0 10px}
 .faq summary{cursor:pointer;font-weight:700;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";float:right;color:var(--sand);font-weight:900}
-.faq details[open] summary::after{content:"–"}
+.faq details[open] summary::after{content:"-"}
 .faq details p{margin:10px 0 0}
 nav{display:flex;align-items:center;flex-wrap:wrap}
 nav .navcta{color:var(--on-brand)!important;margin-left:18px}
@@ -316,3 +316,6 @@ header.top .wrap{flex-wrap:nowrap;height:62px;padding-top:0;padding-bottom:0}
 .artrow.small{grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:0}
 @media(max-width:620px){.artrow{grid-template-columns:1fr;gap:14px}.artrow.small{grid-template-columns:104px 1fr;gap:14px}.artrow.small>.art{border-radius:12px}}
 .artbanner .art svg{overflow:visible}
+.eyebrow,.tool-tag,.ls-who,.lbl,.footgrid h4,th,.mnav .mnav-head{text-transform:none!important;letter-spacing:0!important}
+.eyebrow,.tool-tag{font-size:14px;font-weight:600}.ls-who,.lbl{font-size:13px;font-weight:600}
+.tablewrap td:first-child b{white-space:nowrap}

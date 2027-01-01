@@ -15,18 +15,18 @@ export default function MainNav({ live, showLenders }: { live: boolean; showLend
     {
       id: "borrowers", label: "Borrowers",
       items: [
-        { href: "/how-it-works", label: "How it works", hint: "From application to loan" },
-        { href: "/tools/loan-cost", label: "Loan cost calculator", hint: "EMI, APR and real cost" },
-        { href: "/tools/credit-score", label: "Credit score guide", hint: "What it means, how to check it" },
-        { href: "/stay-safe", label: "Stay safe from fraud", hint: "Spot a fake loan offer" },
+        { href: "/how-it-works", label: "How it works", hint: "Steps to apply for a loan" },
+        { href: "/tools/loan-cost", label: "Loan EMI calculator", hint: "EMI, APR and total cost" },
+        { href: "/tools/credit-score", label: "Credit score guide", hint: "How to check it for free" },
+        { href: "/stay-safe", label: "Loan fraud alert", hint: "How to identify fake loan offers" },
         ...(showLenders ? [{ href: "/lenders", label: "Our lenders", hint: "Who actually lends" }] : []),
       ],
     },
     {
       id: "partners", label: "Partners",
       items: [
-        { href: "/partners", label: "For DSAs and agents", hint: "Bring your customers to Kibo" },
-        { href: "/lend", label: "For banks and NBFCs", hint: "Become a lending partner" },
+        { href: "/partners", label: "DSA partners", hint: "For DSAs and loan agents" },
+        { href: "/lend", label: "Lending partners", hint: "For banks and NBFCs" },
       ],
     },
   ];

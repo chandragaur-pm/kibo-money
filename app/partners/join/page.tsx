@@ -19,8 +19,8 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ r
       <div className="wrap page narrow">
         <section className="pagehead">
           <p className="eyebrow">Kibo Partners</p>
-          <h1>Become a <b>founding partner.</b></h1>
-          <p className="lead">Five short sections, about five minutes. We verify every partner before going live.</p>
+          <h1>DSA partner <b>registration</b></h1>
+          <p className="lead">Fill the form in about 5 minutes. We verify every partner before activating the account.</p>
         </section>
         <PartnerSignup refCode={referrer ? raw : undefined} referrer={referrer} />
         <p className="fine" style={{ marginTop: 16 }}>

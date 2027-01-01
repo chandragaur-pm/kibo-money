@@ -7,7 +7,7 @@ import { maskAccount } from "@/lib/partner";
 import LogoutButton from "@/components/LogoutButton";
 
 export const dynamic = "force-dynamic";
-const inr = (n: number | string | null) => (n === null ? "—" : "₹" + Number(n || 0).toLocaleString("en-IN"));
+const inr = (n: number | string | null) => (n === null ? "-" : "₹" + Number(n || 0).toLocaleString("en-IN"));
 
 export default async function AdminHome() {
   await requirePage("admin");
@@ -88,15 +88,15 @@ export default async function AdminHome() {
                   {p.referrer && <><br /><span className="muted">Invited by {p.referrer}</span></>}
                 </td>
                 <td>
-                  {p.partner_type} · {p.constitution || "—"}<br />
+                  {p.partner_type} · {p.constitution || "-"}<br />
                   <span className="muted">{p.city}{p.cities_served ? ` → ${p.cities_served}` : ""}</span><br />
                   <span className="muted">{p.monthly_volume || ""}{p.years_experience != null ? ` · ${p.years_experience} yrs` : ""}</span>
                   {p.products?.length ? <><br /><span className="muted">{p.products.join(", ").replace(/_/g, " ")}</span></> : null}
                 </td>
                 <td>
-                  PAN {p.pan || "—"}<br />
+                  PAN {p.pan || "-"}<br />
                   GST {p.gstin || "none"}<br />
-                  <span className="muted">A/c {maskAccount(p.bank_account_no)} · {p.bank_ifsc || "—"}</span>
+                  <span className="muted">A/c {maskAccount(p.bank_account_no)} · {p.bank_ifsc || "-"}</span>
                 </td>
                 <td><VerifyToggles id={p.id} pan={p.verified_pan} gst={p.verified_gst} bank={p.verified_bank} hasGst={!!p.gstin} /></td>
                 <td>{p.leads}</td>
@@ -141,7 +141,7 @@ export default async function AdminHome() {
             {waitlist.map((w, i) => (
               <tr key={i}>
                 <td>{w.kind}</td>
-                <td>{w.name || "—"}</td>
+                <td>{w.name || "-"}</td>
                 <td>{w.phone ? maskPhone(w.phone) : ""}{w.email ? ` ${w.email}` : ""}</td>
                 <td>
                   {w.kind === "lender" ? `${w.organisation} (${w.org_type})` : w.city || ""}
@@ -189,8 +189,8 @@ export default async function AdminHome() {
               {lenders.map((l) => (
                 <tr key={l.id}>
                   <td>{l.name}</td>
-                  <td>{inr(l.min_amount)}–{inr(l.max_amount)}</td>
-                  <td>{l.rate_min}–{l.rate_max}%</td>
+                  <td>{inr(l.min_amount)}-{inr(l.max_amount)}</td>
+                  <td>{l.rate_min}-{l.rate_max}%</td>
                   <td>{(l.payout_bps / 100).toFixed(2)}%</td>
                   <td>{l.cases}</td>
                 </tr>

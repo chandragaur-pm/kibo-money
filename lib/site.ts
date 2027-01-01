@@ -23,7 +23,7 @@ export const SITE = {
   supportEmail: "hello@kibomoney.in",
   partnersEmail: "partners@kibomoney.in",
   supportPhone: "",
-  supportHours: "Mon–Sat, 10am–6pm IST",
+  supportHours: "Mon-Sat, 10am-6pm IST",
   grievance: {
     name: "",
     email: "hello@kibomoney.in",

@@ -8,8 +8,8 @@ export default function Contact() {
     <div className="wrap page">
       <section className="pagehead">
         <p className="eyebrow">Contact</p>
-        <h1>Talk to <b>a person.</b></h1>
-        <p className="lead">We reply to every message. Never share your OTP, PIN or passwords with anyone, including us.</p>
+        <h1>Contact <b>us</b></h1>
+        <p className="lead">We reply to every email. Please do not share your OTP, PIN or passwords with anyone, including us.</p>
       </section>
       <div className="grid two">
         <div className="card">

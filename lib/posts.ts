@@ -11,9 +11,9 @@ export const POSTS: Post[] = [
     tag: "Credit access",
     summary: "Lenders increasingly see a first loan as the start of a relationship. How repaying one small loan well can unlock better rates and bigger limits later, and how to make it count.",
     body: [
-      "Most people treat a loan as a single transaction: you need money, you borrow, you repay, done. Lenders increasingly see it differently. For them, your first loan is the start of a relationship, and how you handle it decides what they offer you next.",
+      "Most people see a loan as a one-time thing. You need money, you borrow and you repay. But lenders look at how you repay your first loan before they offer you the next one.",
       { h: "Why the first loan is the hardest" },
-      "With no credit history, a lender has very little to go on. That's why first-time borrowers often get smaller amounts, higher rates or a flat no. It isn't a judgement on you. It's a lack of data.",
+      "With no credit history, a lender has very little to go on. That's why first-time borrowers often get smaller amounts, higher rates or a flat no. This happens because the lender does not have enough data about you.",
       { h: "What changes after you repay well" },
       {
         ul: [
@@ -33,7 +33,7 @@ export const POSTS: Post[] = [
           "Check the real cost, including fees and GST, before you sign. Our real loan cost calculator shows it in a minute.",
         ],
       },
-      "Every story deserves credit, and the first chapter matters most.",
+      "So take your first loan carefully and repay it on time.",
     ],
   },
   {
@@ -48,7 +48,7 @@ export const POSTS: Post[] = [
       {
         ul: [
           "The real loan cost calculator. Compare flat and reducing rates, fixed and floating, and see what \"no-cost\" EMI really costs once GST and fees are added.",
-          "Plain-English guides on credit, EMIs and staying safe from fake loan apps.",
+          "Simple guides on credit, EMIs and staying safe from fake loan apps.",
           "Kibo Partners onboarding for DSAs and channel partners. Register now and we verify your business ahead of launch.",
           "The waitlist. Leave your email and we'll write once, the day loan applications open.",
         ],
@@ -60,7 +60,7 @@ export const POSTS: Post[] = [
         ul: [
           "You never pay us a fee. Lenders pay us when a loan is disbursed.",
           "Lenders are listed by lowest starting rate, never by what they pay us.",
-          "Only the lenders you switch on see your details.",
+          "Only the lenders you select can see your details.",
           "We never promise approval. The lender makes every decision.",
         ],
       },
@@ -80,7 +80,7 @@ export const POSTS: Post[] = [
       { h: "Reducing rate: interest only on what you still owe" },
       "On a reducing (or reducing-balance) rate, each month's interest is charged only on the amount still outstanding. The same ₹1,00,000 at 10% reducing for 3 years has an EMI of about ₹3,227 and total interest of about ₹16,160, roughly half.",
       { h: "Converting one to the other" },
-      "That 10% flat loan, expressed as a reducing rate, is about 17.9% a year. Same headline number, very different cost. This is why a flat rate is often quoted on consumer durable, two-wheeler and some personal loans: it looks smaller.",
+      "That 10% flat loan, expressed as a reducing rate, is about 17.9% a year. Both say 10%, but the cost is very different. This is why a flat rate is often quoted on consumer durable, two-wheeler and some personal loans: it looks smaller.",
       { h: "The one question to ask" },
       "Ask: \"What is the annual percentage rate (APR), including all fees?\" Regulated lenders must show the APR in the key fact statement before you sign. If a lender can't or won't tell you, walk away.",
       "Try your own numbers in our real loan cost calculator. It converts flat to reducing, adds fees and GST, and shows the APR.",
@@ -122,7 +122,7 @@ export const POSTS: Post[] = [
       "A first job with no credit history. Income that arrives as UPI payments instead of a payslip. A gig, a small shop, a seasonal business. A score that dipped once, years ago, after a hard year. None of these people are bad borrowers. Many repay every obligation they have, every month. But to a scorecard built for salaried, well-documented customers, they look like risk.",
       "There are lenders who serve them well. They look at bank statements, GST returns or cash flows, not just a bureau score. The problem is finding them, and applying to many at once without your details travelling further than you meant.",
       { h: "What Kibo Money does" },
-      "We bring those lenders into one place. You see which ones may take a fair look at your application, ordered by lowest starting rate and nothing else. You switch on only the lenders you choose, and only they see your details.",
+      "We bring those lenders into one place. You see which ones may consider your application, ordered by lowest starting rate and nothing else. You switch on only the lenders you choose, and only they see your details.",
       { h: "What hope doesn't mean" },
       "Hope isn't a guarantee. We are a lending service provider, not a lender, and every decision is made by a regulated bank or NBFC. We won't promise you a loan. We will promise you a fair look, honest information and control over your data. That is what our tagline means: every story deserves credit.",
     ],
@@ -134,7 +134,7 @@ export const POSTS: Post[] = [
     tag: "Credit access",
     summary: "Being rejected for a loan often says more about the data a lender looked at than about you. What \"thin file\" means, and what you can do.",
     body: [
-      "If you've been turned down for a loan, it's natural to assume you did something wrong. Often you didn't. You were simply hard to see.",
+      "If your loan was rejected, you may think you did something wrong. In many cases, the lender just did not have enough information about you.",
       { h: "Thin file, no file" },
       "Lenders lean on credit bureau reports to judge risk. If you've never had a loan or credit card, your report is empty, a \"no file\". If you've had only one or two small products, it is a \"thin file\". Either way, a lender relying only on the bureau has little to go on, and many say no by default.",
       { h: "Irregular income" },
@@ -149,7 +149,7 @@ export const POSTS: Post[] = [
           "Avoid applying to many lenders at once in a short span; it can look like credit hunger.",
         ],
       },
-      "Kibo Money is built for exactly this: matching you with lenders likely to take a fair look, and letting you choose which of them see your details.",
+      "Kibo Money is built for exactly this: matching you with lenders who accept your profile, and letting you choose who gets your details.",
     ],
   },
   {
@@ -182,7 +182,7 @@ export const POSTS: Post[] = [
     title: "Your data, your switch: how consent works on Kibo Money",
     date: "2026-11-24",
     tag: "Privacy",
-    summary: "Most marketplaces send your details to everyone. We built the opposite: nobody sees you until you switch them on.",
+    summary: "How your details are shared on Kibo Money, and how you can stop sharing them at any time.",
     body: [
       "When you apply for a loan online, you often don't know where your details end up. That is why so many people get calls from lenders they never chose.",
       { h: "One switch per lender" },

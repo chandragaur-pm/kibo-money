@@ -30,7 +30,7 @@ export default async function Lenders() {
     <div className="wrap page">
       <section className="pagehead">
         <p className="eyebrow">Lending partners</p>
-        <h1>Who <b>actually lends</b></h1>
+        <h1>Our <b>lending partners</b></h1>
         <p className="lead">
           {list.length > 0
             ? "Kibo Money is a lending service provider. Every loan is offered, approved and disbursed by one of the RBI-regulated lenders below, which sets its own terms and makes its own decision."
@@ -51,9 +51,9 @@ export default async function Lenders() {
               <tr key={l.name}>
                 <td><b>{l.name}</b></td>
                 <td>{l.product === "personal_loan" ? "Personal loan" : l.product}</td>
-                <td>{inr(l.min_amount)} – {inr(l.max_amount)}</td>
-                <td>{Number(l.rate_min)}% – {Number(l.rate_max)}%</td>
-                <td>{l.tenure_min}–{l.tenure_max} months</td>
+                <td>{inr(l.min_amount)} - {inr(l.max_amount)}</td>
+                <td>{Number(l.rate_min)}% - {Number(l.rate_max)}%</td>
+                <td>{l.tenure_min}-{l.tenure_max} months</td>
               </tr>
             ))}
           </tbody>

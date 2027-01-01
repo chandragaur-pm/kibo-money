@@ -46,21 +46,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="foot-news">
               <div>
                 <h4>The Kibo Money newsletter</h4>
-                <p>Plain-English guides on loans, credit scores and what borrowing really costs.</p>
+                <p>Simple guides on loans, EMI and credit score.</p>
               </div>
               <EmailCapture mode="newsletter" source="footer" variant="inline" title="Get it in your inbox" />
             </div>
             <div className="footgrid">
               <div>
                 <div className="logo-img"><img src="/kibo-logo.svg" alt="Kibo Money" width={150} height={36} /></div>
-                <p>{SITE.tagline} Kibo means hope: we help people banks pass by find lenders who will take a fair look.</p>
+                <p>{SITE.tagline} Kibo means hope in Japanese. We help borrowers find lenders, even if they are new to credit.</p>
               </div>
               <div>
                 <h4>Borrowers</h4>
                 {SITE.lendingLive ? <Link href="/apply">Check eligibility</Link> : <Link href="/waitlist">Join the waitlist</Link>}
                 <Link href="/how-it-works">How it works</Link>
                 {acceptingApplications && <Link href="/lenders">Our lending partners</Link>}
-                <Link href="/tools/loan-cost">Real loan cost calculator</Link>
+                <Link href="/tools/loan-cost">Loan EMI calculator</Link>
                 <Link href="/tools/credit-score">Credit score guide</Link>
                 <Link href="/faq">FAQs</Link>
                 <Link href="/blog">Blog</Link>
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h4>Company</h4>
                 <Link href="/about">About Kibo</Link>
                 <Link href="/partners">Kibo Partners</Link>
-                <Link href="/lend">Lend with Kibo</Link>
+                <Link href="/lend">Become a lending partner</Link>
                 <Link href="/contact">Contact us</Link>
               </div>
               <div>
@@ -77,8 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/terms">Terms of use</Link>
                 <Link href="/privacy">Privacy &amp; consent</Link>
                 <Link href="/grievance">Grievance redressal</Link>
-                <Link href="/how-we-rank">How we rank lenders</Link>
-                <Link href="/stay-safe">Stay safe from fraud</Link>
+                <Link href="/how-we-rank">How we list lenders</Link>
+                <Link href="/stay-safe">Loan fraud alert</Link>
               </div>
             </div>
             {SITE.demo ? (
