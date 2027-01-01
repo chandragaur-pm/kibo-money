@@ -107,6 +107,53 @@ const ART: Record<string, { tone: Tone; art: ReactNode }> = {
     <T x={120} y={40} s={12.5}>Interest</T><T x={200} y={40} s={12.5} f={G} w={800} a="end">₹0</T><T x={120} y={63} s={12.5}>Fee</T><T x={200} y={63} s={12.5} f={RED} w={800} a="end">₹ ?</T><T x={120} y={86} s={12.5}>GST</T><T x={200} y={86} s={12.5} f={RED} w={800} a="end">₹ ?</T><Line x={120} y={98} w={80} h={3} />
     <g transform="translate(232 104)"><circle r="21" fill="none" stroke={N} strokeWidth="6" /><path d="M16 16 L34 34" stroke={N} strokeWidth="9" strokeLinecap="round" /></g>
   </> },
+  // Partners page
+  portals: { tone: "rose", art: <>
+    {[[22, 20], [122, 12], [222, 20], [68, 82], [176, 82]].map(([x, y], i) => <g key={i}><Paper x={x} y={y} w={78} h={56} r={7} /><path d={`M${x} ${y + 13} v-6 a7 7 0 0 1 7 -7 h64 a7 7 0 0 1 7 7 v6 z`} fill={[N, B, "#8f7cc7", OL, O][i]} /><rect x={x + 10} y={y + 21} width="20" height="26" rx="3" fill={Y} /><Line x={x + 38} y={y + 24} w={30} h={5} /><Line x={x + 38} y={y + 34} w={22} h={5} /></g>)}
+  </> },
+  status: { tone: "lavender", art: <>
+    <rect x="98" y="8" width="124" height="170" rx="18" fill={N} /><rect x="106" y="17" width="108" height="160" rx="11" fill="#fff" />
+    <rect x="62" y="30" width="104" height="30" rx="15" fill="#8f7cc7" /><T x={114} y={50} s={13} f="#fff" a="middle">Any update?</T>
+    <rect x="154" y="70" width="110" height="30" rx="15" fill={LN} /><T x={209} y={90} s={13} a="middle">Let me check</T>
+    <rect x="62" y="110" width="104" height="30" rx="15" fill="#8f7cc7" /><T x={114} y={130} s={13} f="#fff" a="middle">Any update?</T>
+  </> },
+  waiting: { tone: "yellow", art: <>
+    <rect x="90" y="24" width="120" height="112" rx="12" fill="#fff" stroke={LN} /><path d="M90 52 V36 a12 12 0 0 1 12 -12 h96 a12 12 0 0 1 12 12 v16 z" fill={RED} /><path d="M118 16 v16 M182 16 v16" stroke={N} strokeWidth="6" strokeLinecap="round" /><T x={150} y={45} s={12.5} f="#fff" a="middle">Next month</T>
+    {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={104 + c * 25} y={64 + r * 22} width="16" height="13" rx="3" fill={r === 2 && c === 3 ? Y : "#e6ebe9"} />))}
+    <circle cx="226" cy="108" r="25" fill={Y} stroke={O} strokeWidth="3.5" /><T x={226} y={116} s={22} w={800} f="#7a4700" a="middle">₹?</T>
+  </> },
+  oneform: { tone: "blue", art: <>
+    <Paper x={34} y={26} w={84} h={100} /><Line x={48} y={42} w={36} c={N} />{[58, 74, 90].map((y) => <rect key={y} x="48" y={y} width="56" height="10" rx="3" fill="none" stroke={LN} strokeWidth="2" />)}<rect x="48" y="107" width="34" height="10" rx="5" fill={G} />
+    <path d="M118 76 H150 M150 76 C172 76 166 36 190 36 M150 76 H190 M150 76 C172 76 166 116 190 116" fill="none" stroke={N} strokeWidth="3" strokeLinecap="round" />
+    {["Lender A", "Lender B", "Lender C"].map((l, i) => <g key={l}><Paper x={192} y={21 + i * 40} w={94} h={30} r={15} /><T x={239} y={40.5 + i * 40} s={13} a="middle">{l}</T></g>)}
+  </> },
+  verify: { tone: "lavender", art: <>
+    <rect x="56" y="10" width="100" height="160" rx="16" fill={N} /><rect x="63" y="18" width="86" height="156" rx="10" fill="#fff" /><T x={106} y={42} s={12} a="middle">Your code</T>
+    {[0, 1, 2, 3].map((i) => <g key={i}><rect x={70 + i * 19} y="52" width="15" height="20" rx="4" fill={TONE.lavender} /><circle cx={77.5 + i * 19} cy="62" r="3" fill={N} /></g>)}<Line x={74} y={86} w={64} /><rect x="74" y="102" width="64" height="20" rx="10" fill={G} /><T x={106} y={116} s={11.5} f="#fff" a="middle">I agree</T>
+    <path d="M222 24 L264 40 V74 C264 102 244 118 222 128 C200 118 180 102 180 74 V40 z" fill={B} /><path d="M202 76 l14 15 l27 -31" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+  </> },
+  track: { tone: "olive", art: <>
+    <path d="M62 62 H258" stroke={LN} strokeWidth="7" strokeLinecap="round" /><path d="M62 62 H160" stroke={G} strokeWidth="7" strokeLinecap="round" />
+    <Tick x={62} y={62} r={17} /><Tick x={160} y={62} r={17} /><circle cx="258" cy="62" r="17" fill="#fff" stroke={O} strokeWidth="4" strokeDasharray="7 5" />
+    <T x={62} y={104} s={13} a="middle">Applied</T><T x={160} y={104} s={13} a="middle">Approved</T><T x={258} y={104} s={13} a="middle">Disbursed</T>
+  </> },
+  ledger: { tone: "yellow", art: <>
+    <Paper x={50} y={18} w={186} h={116} /><path d="M50 44 V28 a10 10 0 0 1 10 -10 h166 a10 10 0 0 1 10 10 v16 z" fill={N} /><T x={66} y={36} s={12.5} f="#fff">Case</T><T x={200} y={36} s={12.5} f="#fff" a="end">Payout</T>
+    {[0, 1, 2].map((i) => <g key={i}><Line x={66} y={57 + i * 27} w={[64, 50, 58][i]} /><T x={186} y={65 + i * 27} s={14} w={800}>₹</T><Tick x={214} y={60 + i * 27} r={9} /></g>)}
+    <Coin x={252} y={110} r={21} />
+  </> },
+  register: { tone: "blue", art: <>
+    <rect x="70" y="24" width="180" height="106" rx="14" fill="#fff" stroke={LN} /><rect x="86" y="42" width="58" height="68" rx="10" fill={TONE.olive} /><svg x="86" y="42" width="58" height="68" viewBox="4 10 104 122"><Person x={2} y={4} shirt={OL} skin="#b9794f" hair="#22252b" kind="agent" /></svg>
+    <T x={158} y={58} s={13}>Partner</T><Line x={158} y={68} w={74} /><Line x={158} y={82} w={54} /><rect x="158" y="96" width="62" height="18" rx="9" fill={G} /><T x={189} y={109} s={11.5} f="#fff" a="middle">Verified</T>
+  </> },
+  lead: { tone: "lavender", art: <>
+    <svg x="26" y="32" width="106" height="120" viewBox="0 0 110 124"><Person x={0} y={-8} shirt="#7a63bd" skin="#a86a45" hair="#1f1a1c" kind="tailor" /></svg>
+    <path d="M150 24 h124 a12 12 0 0 1 12 12 v56 a12 12 0 0 1 -12 12 h-106 l-18 16 v-16 a12 12 0 0 1 -12 -12 v-56 a12 12 0 0 1 12 -12 z" fill="#fff" stroke={LN} /><T x={154} y={46} s={11} f={MUT}>SMS from Kibo Money</T><Line x={154} y={56} w={112} /><rect x="154" y="72" width="112" height="22" rx="11" fill={B} /><T x={210} y={87.5} s={12} f="#fff" a="middle">Choose lenders</T>
+  </> },
+  earn: { tone: "olive", art: <>
+    {[[58, 92, 34], [104, 72, 54], [150, 48, 78]].map(([x, y, h], i) => <rect key={x} x={x} y={y} width="36" height={h} rx="6" fill={["#9fc3d8", B, N][i]} />)}
+    <path d="M58 72 L112 48 L176 22 m-17 -3 l17 3 l-7 16" fill="none" stroke={G} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><Coin x={232} y={104} r={22} /><Coin x={264} y={70} r={17} /><Coin x={220} y={56} r={13} />
+  </> },
 };
 
 type Kind = "shop" | "rider" | "tailor" | "agent";
