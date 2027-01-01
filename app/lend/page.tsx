@@ -1,3 +1,4 @@
+import Art from "@/components/Art";
 import LenderForm from "@/components/LenderForm";
 
 export const metadata = { title: "Lend with Kibo", description: "For banks and NBFCs: become a lending partner." };
@@ -13,6 +14,7 @@ export default function Lend() {
             Kibo Money brings you verified, consented applications from direct customers and from a network of DSAs and
             channel partners, matched to your credit policy.
           </p>
+          <div className="artbanner"><Art name="role" /></div>
           <ul className="ticks">
             <li>Only customers who match your policy and switch you on</li>
             <li>Consent recorded per lender, with exact text, time and version</li>

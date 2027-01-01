@@ -1,3 +1,4 @@
+import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 
 export const metadata = { title: "About Kibo", description: "Kibo means hope. Why we built it." };
@@ -29,26 +30,31 @@ export default function About() {
           </p>
         </div>
         <div className="card quote">
+          <Art name="hope" />
           <p>&ldquo;Every story deserves credit.&rdquo;</p>
           <span>Not a promise of a loan. A promise of a fair look.</span>
         </div>
       </section>
 
       <h2>What we believe</h2>
-      <div className="promises four">
+      <div className="promises four swipe">
         <div className="card">
+          <Art name="consent" />
           <h3><b>Your</b> data, your switch</h3>
           <p className="muted">No lender sees your details until you switch it on. You can switch it off later, in one tap.</p>
         </div>
         <div className="card">
+          <Art name="fair" />
           <h3><b>Fair</b> ordering</h3>
           <p className="muted">Offers are listed by lowest starting rate. What a lender pays us never changes where it appears.</p>
         </div>
         <div className="card">
+          <Art name="free" />
           <h3><b>Free</b> for borrowers</h3>
           <p className="muted">We never charge you. Lenders pay us only when a loan is disbursed.</p>
         </div>
         <div className="card">
+          <Art name="role" />
           <h3><b>Honest</b> about our role</h3>
           <p className="muted">We are a lending service provider. Regulated lenders make every credit decision, not us.</p>
         </div>

@@ -1,15 +1,16 @@
+import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 import { acceptingApplications } from "@/lib/site";
 
 export const metadata = { title: "How it works", description: "Six steps, and you choose which lenders see your details." };
 
 const steps = [
-  { t: "See your EMI first", d: "Slide to the amount you need and pick a tenure. You see an indicative EMI before you share anything." },
-  { t: "Tell us a little about you", d: "Name, mobile, date of birth, city, work and income. No PAN, Aadhaar, bank passwords, contacts or location." },
-  { t: "Verify your mobile", d: "We send a one-time code by SMS. Only you can open your offers." },
-  { t: "See lenders you may qualify for", d: "Listed by lowest starting rate and nothing else. Each shows its amount range, rate range and tenure." },
-  { t: "Switch on the lenders you choose", d: "You read exactly what will be shared, with whom and why, and confirm. Lenders you leave off never see you." },
-  { t: "The lender takes it from there", d: "The lender checks your application, makes its decision and, if it approves, sends you its own key fact statement and agreement." },
+  { a: "emi", t: "See your EMI first", d: "Slide to the amount you need and pick a tenure. You see an indicative EMI before you share anything." },
+  { a: "details", t: "Tell us a little about you", d: "Name, mobile, date of birth, city, work and income. No PAN, Aadhaar, bank passwords, contacts or location." },
+  { a: "verify", t: "Verify your mobile", d: "We send a one-time code by SMS. Only you can open your offers." },
+  { a: "rank", t: "See lenders you may qualify for", d: "Listed by lowest starting rate and nothing else. Each shows its amount range, rate range and tenure." },
+  { a: "consent", t: "Switch on the lenders you choose", d: "You read exactly what will be shared, with whom and why, and confirm. Lenders you leave off never see you." },
+  { a: "kfs", t: "The lender takes it from there", d: "The lender checks your application, makes its decision and, if it approves, sends you its own key fact statement and agreement." },
 ];
 
 export default function HowItWorks() {
@@ -22,9 +23,10 @@ export default function HowItWorks() {
         {!acceptingApplications && <p><b>Opening soon.</b> Loan applications aren&apos;t open yet. This is how it will work when our first lending partner is live.</p>}
       </section>
 
-      <ol className="steps">
+      <ol className="steps steps-art">
         {steps.map((s, i) => (
           <li key={s.t} className="card">
+            <Art name={s.a} />
             <span className="num">{i + 1}</span>
             <div><h3>{s.t}</h3><p className="muted">{s.d}</p></div>
           </li>
@@ -32,16 +34,19 @@ export default function HowItWorks() {
       </ol>
 
       <h2>What you&apos;ll need</h2>
-      <div className="promises">
+      <div className="promises swipe">
         <div className="card">
+          <Art name="details" />
           <h3>To see your options</h3>
           <p className="muted">Your name, mobile number, date of birth, city and PIN code, work type, monthly income and the amount you need. Nothing else.</p>
         </div>
         <div className="card">
+          <Art name="salaried" />
           <h3>If you&apos;re salaried</h3>
           <p className="muted">The lender you choose will usually ask for PAN, Aadhaar, recent salary slips and a few months of bank statements.</p>
         </div>
         <div className="card">
+          <Art name="shop" />
           <h3>If you run a business</h3>
           <p className="muted">Lenders usually ask for PAN, Aadhaar, about 6 months of business bank statements, and GST registration if you have it. Many want at least a year in business.</p>
         </div>

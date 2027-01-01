@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LaunchStatus from "@/components/LaunchStatus";
 import Meter from "@/components/Meter";
-import Art, { PartnerFace } from "@/components/Art";
+import Art, { PartnerFace, POST_ART } from "@/components/Art";
 import NoteArt from "@/components/NoteArt";
 import Cta from "@/components/Cta";
 import { SITE } from "@/lib/site";
@@ -31,12 +31,6 @@ const TOOLS = [
   { href: "/stay-safe", art: "safe", tag: "Safety", title: "Spot a fake loan offer", text: "Warning signs, and where to report fraud.", cta: "Stay safe" },
   { href: "/how-we-rank", art: "rank", tag: "Transparency", title: "How we rank lenders", text: "By lowest starting rate, never by what they pay us.", cta: "Read the rules" },
 ];
-
-const POST_ART: Record<string, string> = {
-  "your-first-loan-is-a-beginning": "first",
-  "flat-rate-vs-reducing-rate": "flat",
-  "is-no-cost-emi-really-free": "nocost",
-};
 
 export default async function Home() {
   const rate = await startingRate();

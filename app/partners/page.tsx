@@ -36,7 +36,7 @@ export default function Partners() {
         <h2>What you get</h2>
         <div className="promises four swipe">
           <div className="card"><Art name="oneform" /><h3><b>One</b> form, many lenders</h3><p className="muted">Enter a lead once. Your customer sees every lender they may qualify for.</p></div>
-          <div className="card"><Art name="verify" /><h3><b>Consent</b> done right</h3><p className="muted">Lenders are getting stricter about sourced cases. Your customer verifies by SMS and switches on lenders themselves, and every consent is recorded with its exact text and time, which protects you if a customer ever disputes it.</p></div>
+          <div className="card"><Art name="verify" /><h3><b>Consent</b> done right</h3><p className="muted">Your customer verifies by SMS and picks the lenders. We record each consent with its text and time, so you&apos;re protected in a dispute.</p></div>
           <div className="card"><Art name="track" /><h3><b>Live</b> case tracking</h3><p className="muted">See which lender has each case, its status and when it disburses.</p></div>
           <div className="card"><Art name="ledger" /><h3><b>Clear</b> payouts</h3><p className="muted">Payout is calculated on disbursal, per lender, and shown against every case.</p></div>
         </div>

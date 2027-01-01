@@ -308,3 +308,11 @@ header.top .wrap{flex-wrap:nowrap;height:62px;padding-top:0;padding-bottom:0}
 .steps-art li>.art{flex:0 0 calc(100% + 44px)}
 .steps-art li>div:last-child{flex:1 1 0;min-width:0}
 @media(max-width:820px){.steps-art{grid-template-columns:1fr}}
+.artbanner{border-radius:18px;overflow:hidden;margin:18px 0 22px}
+.narrow:has(.artrow){max-width:800px}
+.artrow{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start;margin-top:30px}
+.artrow>.art{border-radius:16px;overflow:hidden;margin:0}
+.artrow h2{margin-top:0}
+.artrow.small{grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:0}
+@media(max-width:620px){.artrow{grid-template-columns:1fr;gap:14px}.artrow.small{grid-template-columns:104px 1fr;gap:14px}.artrow.small>.art{border-radius:12px}}
+.artbanner .art svg{overflow:visible}
