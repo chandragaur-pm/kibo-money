@@ -2,7 +2,7 @@ import Art from "@/components/Art";
 import Cta from "@/components/Cta";
 import { acceptingApplications } from "@/lib/site";
 
-export const metadata = { title: "How it works", description: "Six steps, and you choose which lenders see your details." };
+export const metadata = { title: "How Kibo Money works for borrowers", description: "See how you will compare lenders on Kibo Money, choose who can see your details and track your loan application, step by step." };
 
 const steps = [
   { a: "emi", t: "Check your EMI", d: "Select the loan amount and tenure to see your approximate EMI. No personal details needed." },

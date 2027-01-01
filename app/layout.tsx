@@ -6,12 +6,14 @@ import EmailCapture from "@/components/EmailCapture";
 import MainNav from "@/components/MainNav";
 import { Analytics } from "@vercel/analytics/next";
 
-const DESCRIPTION = "Free loan calculator and credit guides. Loan applications opening soon.";
+const DESCRIPTION = "Free loan EMI calculator, credit score guide and simple loan advice for India. New to credit or no salary slip? Loan applications are opening soon.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.baseUrl),
-  title: { default: "Kibo Money: every story deserves credit", template: "%s · Kibo Money" },
+  title: { default: "Kibo Money: loan EMI calculator and credit guides", template: "%s · Kibo Money" },
   description: DESCRIPTION,
   applicationName: "Kibo Money",
+  // "./" resolves to the current path, so every page names its own address on kibomoney.in.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: "Kibo Money",

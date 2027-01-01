@@ -1,15 +1,18 @@
+import { Breadcrumbs } from "@/components/JsonLd";
+import ReadMore from "@/components/ReadMore";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import LaunchStatus from "@/components/LaunchStatus";
 import Art from "@/components/Art";
 import EmailCapture from "@/components/EmailCapture";
 
-export const metadata = { title: "Kibo Partners", description: "For DSAs and loan agents. Registration is open." };
+export const metadata = { title: "Become a loan DSA partner online", description: "Register as a loan DSA or connector with Kibo Money. One form for multiple lenders, recorded customer consent, case tracking and clear payouts. Free to join." };
 
 export default function Partners() {
   return (
     <div className="side-partner">
       <div className="wrap page">
+      <Breadcrumbs trail={[["DSA partners", "/partners"]]} />
         <section className="pagehead">
           <p className="eyebrow">Kibo Partners · for DSAs and channel partners</p>
           <h1>Become a loan DSA partner <b>with Kibo Money</b></h1>
@@ -46,7 +49,9 @@ export default function Partners() {
           <li className="card"><Art name="earn" /><span className="num">3</span><div><h3>Track and earn</h3><p className="muted">Track the case till disbursal. Your payout is calculated automatically.</p></div></li>
         </ol>
 
-        <div style={{ maxWidth: 560, margin: "28px 0" }}>
+        <ReadMore slugs={["for-dsas-one-form-many-lenders"]} />
+
+      <div style={{ maxWidth: 560, margin: "28px 0" }}>
           <EmailCapture mode="partner" source="partners-page" />
         </div>
         <p className="muted">Have a question? Write to us at <a href={`mailto:${SITE.partnersEmail}`}>{SITE.partnersEmail}</a>.</p>

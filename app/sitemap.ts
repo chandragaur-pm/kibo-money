@@ -9,7 +9,7 @@ const PAGES: [string, number][] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-31");
+  const now = new Date("2027-01-01");
   return [
     ...(acceptingApplications ? [{ url: `${SITE.baseUrl}/lenders`, lastModified: now, priority: 0.6 }] : []),
     ...PAGES.map(([p, priority]) => ({ url: `${SITE.baseUrl}${p}`, lastModified: now, priority })),

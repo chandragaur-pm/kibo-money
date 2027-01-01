@@ -1,10 +1,12 @@
+import { Breadcrumbs } from "@/components/JsonLd";
+import ReadMore from "@/components/ReadMore";
 import Art from "@/components/Art";
 import Link from "next/link";
 import EmailCapture from "@/components/EmailCapture";
 
 export const metadata = {
-  title: "Credit score guide: what it is, what moves it, and how to check it free",
-  description: "What your credit score means, what moves it, and how to check it free.",
+  title: "What is a good credit score and how to check it free",
+  description: "Know what a good credit score is, what increases or reduces it, and how to get your free credit report from CIBIL, Experian, Equifax and CRIF High Mark.",
 };
 
 const bands: [string, string, string][] = [
@@ -33,6 +35,7 @@ const myths: [string, string][] = [
 export default function CreditScore() {
   return (
     <div className="wrap page narrow">
+      <Breadcrumbs trail={[["Credit score guide", "/tools/credit-score"]]} />
       <section className="pagehead">
         <p className="eyebrow">Credit score guide</p>
         <h1>What is a credit score <b>and how to check it free</b></h1>
@@ -99,6 +102,8 @@ export default function CreditScore() {
         checking, use a proper consented route, and never collect PAN or OTPs over a call or WhatsApp. It protects your
         customer and protects you. <Link href="/partners">See how Kibo Partners records consent</Link>.
       </p>
+
+      <ReadMore slugs={["credit-invisible-india", "your-first-loan-is-a-beginning"]} />
 
       <section className="ctaband card">
         <div><h3>Calculate your loan EMI</h3><p className="muted">Check EMI, total interest and APR before you apply.</p></div>

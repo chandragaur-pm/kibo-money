@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Group, Term } from "@/lib/glossary";
 
 const label = (t: Term) => t.abbr ?? t.name;
+const anchor = (t: Term) => label(t).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export default function Glossary({ terms }: { terms: Term[] }) {
   const [text, setText] = useState("");
@@ -29,7 +30,7 @@ export default function Glossary({ terms }: { terms: Term[] }) {
       <p className="muted" role="status">{list.length} {list.length === 1 ? "term" : "terms"}</p>
       <dl className="gl-list">
         {list.map((t) => (
-          <div className="card" key={label(t) + t.name}>
+          <div className="card" id={anchor(t)} key={label(t) + t.name}>
             <dt>{t.abbr ?? t.name}{t.abbr && <span>{t.name}</span>}</dt>
             <dd>{t.text}{t.link && <> <Link href={t.link.href}>{t.link.label}</Link></>}</dd>
           </div>

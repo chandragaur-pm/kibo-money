@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE, acceptingApplications } from "@/lib/site";
 import GrievanceForm from "@/components/GrievanceForm";
 
-export const metadata = { title: "Grievance redressal", description: "Raise a complaint and get a reference number." };
+export const metadata = { title: "Raise a complaint", description: "Raise a complaint with Kibo Money and get a reference number. See how we handle complaints and when you can go to the RBI Ombudsman." };
 
 export default function Grievance() {
   const g = SITE.grievance;
