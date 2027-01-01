@@ -19,7 +19,7 @@ export const SITE = {
   tagline: "Every story deserves credit.",
   legalName: "",
   cin: "",
-  address: "Bengaluru, Karnataka",
+  address: "Gurgaon, Haryana",
   supportEmail: "hello@kibomoney.in",
   partnersEmail: "partners@kibomoney.in",
   supportPhone: "",

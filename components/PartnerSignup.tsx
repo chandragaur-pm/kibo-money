@@ -98,7 +98,7 @@ export default function PartnerSignup({ refCode, referrer }: { refCode?: string;
       <fieldset>
         <legend>3. Your work</legend>
         <label>Cities or districts you source from</label>
-        <input name="cities_served" required placeholder="e.g. Bengaluru, Mysuru, Tumakuru" />
+        <input name="cities_served" required placeholder="e.g. Gurgaon, Delhi, Noida" />
         <label>Products you source</label>
         <div className="chips">
           {PRODUCTS.map(([k, l]) => (
