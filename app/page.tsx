@@ -1,7 +1,8 @@
 import Link from "next/link";
 import LaunchStatus from "@/components/LaunchStatus";
 import Meter from "@/components/Meter";
-import Art, { PartnerFace, People } from "@/components/Art";
+import Art, { PartnerFace } from "@/components/Art";
+import NoteArt from "@/components/NoteArt";
 import Cta from "@/components/Cta";
 import { SITE } from "@/lib/site";
 import { q } from "@/lib/db";
@@ -56,7 +57,7 @@ export default async function Home() {
               <Cta />{" "}
               <Link className="btn ghost" href="/partners/join">I am a DSA / partner</Link>
             </p>
-            <People />
+            <NoteArt />
           </div>
           <Meter rate={rate} live={SITE.lendingLive} />
         </div>
